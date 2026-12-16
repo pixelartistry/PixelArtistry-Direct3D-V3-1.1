@@ -1,8 +1,8 @@
 {
  "id": "1e56d1a4-31a3-59f9-a5d7-32e4b50e3262",
  "revision": 0,
- "last_node_id": 460,
- "last_link_id": 1535,
+ "last_node_id": 487,
+ "last_link_id": 1571,
  "nodes": [
   {
    "id": 91,
@@ -303,7 +303,7 @@
      "type": "MASK",
      "links": [
       1369,
-      1504
+      1558
      ]
     }
    ],
@@ -1040,7 +1040,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1502
+      1556
      ]
     },
     {
@@ -1366,7 +1366,7 @@
      "links": [
       1385,
       1387,
-      1503
+      1557
      ]
     }
    ],
@@ -1472,7 +1472,7 @@
      "links": [
       1391,
       1392,
-      1505
+      1561
      ]
     }
    ],
@@ -1534,7 +1534,7 @@
      "links": [
       1396,
       1398,
-      1507
+      1559
      ]
     }
    ],
@@ -1684,7 +1684,7 @@
      "links": [
       1400,
       1402,
-      1509
+      1563
      ]
     }
    ],
@@ -1794,7 +1794,7 @@
      "type": "MASK",
      "links": [
       1370,
-      1506
+      1562
      ]
     }
    ],
@@ -1948,7 +1948,7 @@
      "type": "MASK",
      "links": [
       1374,
-      1508
+      1560
      ]
     }
    ],
@@ -2047,7 +2047,7 @@
      "type": "MASK",
      "links": [
       1378,
-      1510
+      1564
      ]
     }
    ],
@@ -2137,7 +2137,7 @@
    ],
    "size": [
     740,
-    500
+    630
    ],
    "flags": {},
    "order": 10,
@@ -2146,10 +2146,10 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## PixelArtistry · Direct3D-V3 1.1 · Pixal3D Multi-View (native nodes)\n\n**What it does:** Pixal3D Multi-View builds a coarse model from four views of your subject. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536) and reads the same four views, so the back and the sides are refined against their own picture.\n\n**Input:** one turnaround sheet in `ComfyUI/input/`, four views in a row: front, left, back, right. The sample is `PA_orc_sheet.png`.\n\n**You get:** `output/3d/D3D11_MV_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Only built-in nodes are used: no custom nodes.\n\n**Steps:** 30 / 20 / 12 in Pixal3D (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [pixal3d_multiview_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Pixal3D and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "## PixelArtistry · Direct3D-V3 1.1 · Pixal3D Multi-View (MostAadTech nodes)\n\n**What it does:** Pixal3D Multi-View builds a coarse model from four views of your subject. @MostAadTech's Direct3D-V3 1.1 node then refines it up to 1536 and reads the same four views, so the back and the sides are refined against their own picture. WTiVo closes the mesh, or Remesh does.\n\n**Input:** one turnaround sheet in `ComfyUI/input/`, four views in a row: front, left, back, right. The sample is `PA_orc_sheet.png`.\n\n**You get:** `output/3d/D3D11_MV_refined`, the refined mesh, practically closed, with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. @MostAadTech's Direct3D-V3 1.1 node pack https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run its `setup.cmd` once; it downloads its own models) and the WTiVo watertight node pack.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, orc sheet, Watertight on: 13.5 minutes, about 12.0 GB of VRAM added (card peak 14.6 GB). The final mesh had 15 open edges and 29 pieces.\n\n**RAM warning:** the PC RAM peak was 51.3 GB, above the 48 GB installed, so Windows swapped to disk. Close other programs first. 64 GB of RAM is safer.\n\n**Steps:** 30 / 20 / 12 in Pixal3D (structure / shape / upsample), 8 per stage in the Direct3D-V3 node.\n\n### Models\n- [pixal3d_multiview_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Pixal3D nodes and the Comfy-Org example workflows. Direct3D-V3 1.1 node and WTiVo watertight nodes by @MostAadTech.\n"
    ],
    "widgets_values_named": {
-    "text": "## PixelArtistry · Direct3D-V3 1.1 · Pixal3D Multi-View (native nodes)\n\n**What it does:** Pixal3D Multi-View builds a coarse model from four views of your subject. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536) and reads the same four views, so the back and the sides are refined against their own picture.\n\n**Input:** one turnaround sheet in `ComfyUI/input/`, four views in a row: front, left, back, right. The sample is `PA_orc_sheet.png`.\n\n**You get:** `output/3d/D3D11_MV_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Only built-in nodes are used: no custom nodes.\n\n**Steps:** 30 / 20 / 12 in Pixal3D (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [pixal3d_multiview_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Pixal3D and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "text": "## PixelArtistry · Direct3D-V3 1.1 · Pixal3D Multi-View (MostAadTech nodes)\n\n**What it does:** Pixal3D Multi-View builds a coarse model from four views of your subject. @MostAadTech's Direct3D-V3 1.1 node then refines it up to 1536 and reads the same four views, so the back and the sides are refined against their own picture. WTiVo closes the mesh, or Remesh does.\n\n**Input:** one turnaround sheet in `ComfyUI/input/`, four views in a row: front, left, back, right. The sample is `PA_orc_sheet.png`.\n\n**You get:** `output/3d/D3D11_MV_refined`, the refined mesh, practically closed, with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. @MostAadTech's Direct3D-V3 1.1 node pack https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run its `setup.cmd` once; it downloads its own models) and the WTiVo watertight node pack.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, orc sheet, Watertight on: 13.5 minutes, about 12.0 GB of VRAM added (card peak 14.6 GB). The final mesh had 15 open edges and 29 pieces.\n\n**RAM warning:** the PC RAM peak was 51.3 GB, above the 48 GB installed, so Windows swapped to disk. Close other programs first. 64 GB of RAM is safer.\n\n**Steps:** 30 / 20 / 12 in Pixal3D (structure / shape / upsample), 8 per stage in the Direct3D-V3 node.\n\n### Models\n- [pixal3d_multiview_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_multiview_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Pixal3D nodes and the Comfy-Org example workflows. Direct3D-V3 1.1 node and WTiVo watertight nodes by @MostAadTech.\n"
    },
    "color": "#222",
    "bgcolor": "#000",
@@ -2264,826 +2264,24 @@
    "bgcolor": "#653"
   },
   {
-   "id": 406,
-   "type": "CLIPVisionLoader",
-   "pos": [
-    1180,
-    660
-   ],
-   "size": [
-    460,
-    60
-   ],
-   "flags": {},
-   "order": 3,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [
-    {
-     "name": "CLIP_VISION",
-     "type": "CLIP_VISION",
-     "links": [
-      1501
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "CLIPVisionLoader"
-   },
-   "widgets_values": [
-    "dino_v3_vit_h_bf16.safetensors"
-   ],
-   "widgets_values_named": {
-    "clip_name": "dino_v3_vit_h_bf16.safetensors"
-   }
-  },
-  {
-   "id": 407,
-   "type": "UNETLoader",
-   "pos": [
-    1180,
-    790
-   ],
-   "size": [
-    460,
-    82
-   ],
-   "flags": {},
-   "order": 4,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1511
-     ]
-    }
-   ],
-   "title": "Load Direct3D-V3 1.1 · 512",
-   "properties": {
-    "Node name for S&R": "UNETLoader"
-   },
-   "widgets_values": [
-    "direct3d_v3_1.1_512_bf16.safetensors",
-    "default"
-   ],
-   "widgets_values_named": {
-    "unet_name": "direct3d_v3_1.1_512_bf16.safetensors",
-    "weight_dtype": "default"
-   }
-  },
-  {
-   "id": 408,
-   "type": "UNETLoader",
-   "pos": [
-    1180,
-    940
-   ],
-   "size": [
-    460,
-    82
-   ],
-   "flags": {},
-   "order": 5,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1518
-     ]
-    }
-   ],
-   "title": "Load Direct3D-V3 1.1 · 1024",
-   "properties": {
-    "Node name for S&R": "UNETLoader"
-   },
-   "widgets_values": [
-    "direct3d_v3_1.1_1024_bf16.safetensors",
-    "default"
-   ],
-   "widgets_values_named": {
-    "unet_name": "direct3d_v3_1.1_1024_bf16.safetensors",
-    "weight_dtype": "default"
-   }
-  },
-  {
-   "id": 409,
-   "type": "UNETLoader",
-   "pos": [
-    1180,
-    1090
-   ],
-   "size": [
-    460,
-    82
-   ],
-   "flags": {},
-   "order": 6,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1525
-     ]
-    }
-   ],
-   "title": "Load Direct3D-V3 1.1 · 1536",
-   "properties": {
-    "Node name for S&R": "UNETLoader"
-   },
-   "widgets_values": [
-    "direct3d_v3_1.1_1536_bf16.safetensors",
-    "default"
-   ],
-   "widgets_values_named": {
-    "unet_name": "direct3d_v3_1.1_1536_bf16.safetensors",
-    "weight_dtype": "default"
-   }
-  },
-  {
-   "id": 425,
-   "type": "ModelAttentionBackend",
-   "pos": [
-    1180,
-    1240
-   ],
-   "size": [
-    460,
-    58
-   ],
-   "flags": {},
-   "order": 11,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1525
-    }
-   ],
-   "outputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "links": [
-      1526
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "ModelAttentionBackend"
-   },
-   "widgets_values": [
-    "pytorch attention"
-   ],
-   "widgets_values_named": {
-    "attention": "pytorch attention"
-   }
-  },
-  {
-   "id": 410,
-   "type": "Direct3DV3Conditioning",
-   "pos": [
-    1180,
-    1370
-   ],
-   "size": [
-    460,
-    420
-   ],
-   "flags": {},
-   "order": 12,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "clip_vision",
-     "type": "CLIP_VISION",
-     "link": 1501
-    },
-    {
-     "name": "mesh",
-     "type": "MESH",
-     "link": 1502
-    },
-    {
-     "name": "front_image",
-     "type": "IMAGE",
-     "link": 1503
-    },
-    {
-     "name": "front_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": 1504
-    },
-    {
-     "name": "left_image",
-     "shape": 7,
-     "type": "IMAGE",
-     "link": 1505
-    },
-    {
-     "name": "left_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": 1506
-    },
-    {
-     "name": "back_image",
-     "shape": 7,
-     "type": "IMAGE",
-     "link": 1507
-    },
-    {
-     "name": "back_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": 1508
-    },
-    {
-     "name": "right_image",
-     "shape": 7,
-     "type": "IMAGE",
-     "link": 1509
-    },
-    {
-     "name": "right_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": 1510
-    },
-    {
-     "name": "top_image",
-     "shape": 7,
-     "type": "IMAGE",
-     "link": null
-    },
-    {
-     "name": "top_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": null
-    },
-    {
-     "name": "bottom_image",
-     "shape": 7,
-     "type": "IMAGE",
-     "link": null
-    },
-    {
-     "name": "bottom_mask",
-     "shape": 7,
-     "type": "MASK",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "links": [
-      1513,
-      1516
-     ]
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "links": [
-      1514
-     ]
-    },
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": [
-      1515
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Direct3DV3Conditioning"
-   },
-   "widgets_values": [
-    "512"
-   ],
-   "widgets_values_named": {
-    "resolution": "512"
-   }
-  },
-  {
-   "id": 411,
-   "type": "CFGOverride",
-   "pos": [
-    1720,
-    660
-   ],
-   "size": [
-    320,
-    110
-   ],
-   "flags": {},
-   "order": 9,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1511
-    }
-   ],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1512
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "CFGOverride"
-   },
-   "widgets_values": [
-    4,
-    0.1,
-    0.9
-   ],
-   "widgets_values_named": {
-    "cfg": 4,
-    "start_percent": 0.1,
-    "end_percent": 0.9
-   }
-  },
-  {
-   "id": 412,
-   "type": "KSampler",
-   "pos": [
-    2070,
-    660
-   ],
-   "size": [
-    330,
-    300
-   ],
-   "flags": {},
-   "order": 14,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1512
-    },
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "link": 1513
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "link": 1514
-    },
-    {
-     "name": "latent_image",
-     "type": "LATENT",
-     "link": 1515
-    }
-   ],
-   "outputs": [
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": [
-      1517
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "KSampler"
-   },
-   "widgets_values": [
-    2026,
-    "fixed",
-    15,
-    1,
-    "lcm",
-    "simple",
-    1
-   ],
-   "widgets_values_named": {
-    "seed": 2026,
-    "control_after_generate": "fixed",
-    "steps": 15,
-    "cfg": 1,
-    "sampler_name": "lcm",
-    "scheduler": "simple",
-    "denoise": 1
-   }
-  },
-  {
-   "id": 413,
-   "type": "Direct3DV3UpsampleStage",
-   "pos": [
-    1720,
-    1260
-   ],
-   "size": [
-    320,
-    100
-   ],
-   "flags": {},
-   "order": 15,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "link": 1516
-    },
-    {
-     "name": "samples",
-     "type": "LATENT",
-     "link": 1517
-    }
-   ],
-   "outputs": [
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "links": [
-      1520,
-      1523
-     ]
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "links": [
-      1521
-     ]
-    },
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": [
-      1522
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Direct3DV3UpsampleStage"
-   },
-   "widgets_values": [
-    "1024"
-   ],
-   "widgets_values_named": {
-    "resolution": "1024"
-   }
-  },
-  {
-   "id": 414,
-   "type": "CFGOverride",
-   "pos": [
-    1720,
-    1430
-   ],
-   "size": [
-    320,
-    110
-   ],
-   "flags": {},
-   "order": 10,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1518
-    }
-   ],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1519
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "CFGOverride"
-   },
-   "widgets_values": [
-    4,
-    0.1,
-    0.9
-   ],
-   "widgets_values_named": {
-    "cfg": 4,
-    "start_percent": 0.1,
-    "end_percent": 0.9
-   }
-  },
-  {
-   "id": 415,
-   "type": "KSampler",
-   "pos": [
-    2070,
-    1260
-   ],
-   "size": [
-    330,
-    300
-   ],
-   "flags": {},
-   "order": 16,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1519
-    },
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "link": 1520
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "link": 1521
-    },
-    {
-     "name": "latent_image",
-     "type": "LATENT",
-     "link": 1522
-    }
-   ],
-   "outputs": [
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": [
-      1524,
-      1531
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "KSampler"
-   },
-   "widgets_values": [
-    2026,
-    "fixed",
-    15,
-    1,
-    "lcm",
-    "simple",
-    1
-   ],
-   "widgets_values_named": {
-    "seed": 2026,
-    "control_after_generate": "fixed",
-    "steps": 15,
-    "cfg": 1,
-    "sampler_name": "lcm",
-    "scheduler": "simple",
-    "denoise": 1
-   }
-  },
-  {
-   "id": 416,
-   "type": "Direct3DV3UpsampleStage",
-   "pos": [
-    2480,
-    660
-   ],
-   "size": [
-    320,
-    100
-   ],
-   "flags": {},
-   "order": 17,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "link": 1523
-    },
-    {
-     "name": "samples",
-     "type": "LATENT",
-     "link": 1524
-    }
-   ],
-   "outputs": [
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "links": [
-      1528
-     ]
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "links": [
-      1529
-     ]
-    },
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": [
-      1530
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Direct3DV3UpsampleStage"
-   },
-   "widgets_values": [
-    "1536"
-   ],
-   "widgets_values_named": {
-    "resolution": "1536"
-   }
-  },
-  {
-   "id": 417,
-   "type": "CFGOverride",
-   "pos": [
-    2480,
-    830
-   ],
-   "size": [
-    320,
-    110
-   ],
-   "flags": {},
-   "order": 13,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1526
-    }
-   ],
-   "outputs": [
-    {
-     "name": "MODEL",
-     "type": "MODEL",
-     "links": [
-      1527
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "CFGOverride"
-   },
-   "widgets_values": [
-    4,
-    0.1,
-    0.9
-   ],
-   "widgets_values_named": {
-    "cfg": 4,
-    "start_percent": 0.1,
-    "end_percent": 0.9
-   }
-  },
-  {
-   "id": 418,
-   "type": "KSampler",
-   "pos": [
-    2830,
-    660
-   ],
-   "size": [
-    330,
-    300
-   ],
-   "flags": {},
-   "order": 18,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "model",
-     "type": "MODEL",
-     "link": 1527
-    },
-    {
-     "name": "positive",
-     "type": "CONDITIONING",
-     "link": 1528
-    },
-    {
-     "name": "negative",
-     "type": "CONDITIONING",
-     "link": 1529
-    },
-    {
-     "name": "latent_image",
-     "type": "LATENT",
-     "link": 1530
-    }
-   ],
-   "outputs": [
-    {
-     "name": "LATENT",
-     "type": "LATENT",
-     "links": []
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "KSampler"
-   },
-   "widgets_values": [
-    2026,
-    "fixed",
-    15,
-    1,
-    "lcm",
-    "simple",
-    1
-   ],
-   "widgets_values_named": {
-    "seed": 2026,
-    "control_after_generate": "fixed",
-    "steps": 15,
-    "cfg": 1,
-    "sampler_name": "lcm",
-    "scheduler": "simple",
-    "denoise": 1
-   }
-  },
-  {
-   "id": 419,
-   "type": "Direct3DV3Decode",
-   "pos": [
-    2480,
-    1360
-   ],
-   "size": [
-    320,
-    50
-   ],
-   "flags": {},
-   "order": 19,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "samples",
-     "type": "LATENT",
-     "link": 1531
-    }
-   ],
-   "outputs": [
-    {
-     "name": "mesh",
-     "type": "MESH",
-     "links": [
-      1532,
-      1535
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Direct3DV3Decode"
-   }
-  },
-  {
    "id": 420,
    "type": "RemeshMesh",
    "pos": [
-    2480,
-    1470
+    1720,
+    660
    ],
    "size": [
     320,
     330
    ],
    "flags": {},
-   "order": 20,
+   "order": 44,
    "mode": 0,
    "inputs": [
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1532
+     "link": 1565
     }
    ],
    "outputs": [
@@ -3091,7 +2289,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1533
+      1567
      ]
     }
    ],
@@ -3099,7 +2297,7 @@
     "Node name for S&R": "RemeshMesh"
    },
    "widgets_values": [
-    1024,
+    1536,
     "solid",
     20,
     false,
@@ -3115,21 +2313,21 @@
    "id": 421,
    "type": "DecimateMesh",
    "pos": [
-    2840,
-    1360
+    2080,
+    1010
    ],
    "size": [
     320,
     110
    ],
    "flags": {},
-   "order": 21,
+   "order": 48,
    "mode": 0,
    "inputs": [
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1533
+     "link": 1570
     }
    ],
    "outputs": [
@@ -3157,7 +2355,7 @@
    "id": 422,
    "type": "SaveGLB",
    "pos": [
-    3240,
+    2480,
     660
    ],
    "size": [
@@ -3165,7 +2363,7 @@
     1100
    ],
    "flags": {},
-   "order": 22,
+   "order": 49,
    "mode": 0,
    "inputs": [
     {
@@ -3264,7 +2462,7 @@
    "id": 431,
    "type": "SaveGLB",
    "pos": [
-    4080,
+    3320,
     660
    ],
    "size": [
@@ -3272,13 +2470,13 @@
     1100
    ],
    "flags": {},
-   "order": 22,
+   "order": 50,
    "mode": 4,
    "inputs": [
     {
      "name": "mesh",
      "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
-     "link": 1535
+     "link": 1571
     }
    ],
    "outputs": [],
@@ -3376,22 +2574,22 @@
    ],
    "size": [
     440,
-    110
+    100
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "inputs": [],
    "outputs": [],
-   "title": "5 · Direct3D-V3 1.1",
+   "title": "5 · Direct3D-V3 1.1 Multi-View",
    "properties": {},
    "widgets_values": [
-    "Three models, one per stage, and the image encoder. **Direct3D-V3 Conditioning** gets the coarse mesh and the four views of the sheet: front, left, back, right.\n\nThe extra views sit under *Show advanced inputs* of that node."
+    "@MostAadTech's node refines the coarse mesh from Pixal3D. It reads the same four views of the sheet: front, left, back, right.\n\nOne node does all three stages (512, 1024, 1536)."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "Three models, one per stage, and the image encoder. **Direct3D-V3 Conditioning** gets the coarse mesh and the four views of the sheet: front, left, back, right.\n\nThe extra views sit under *Show advanced inputs* of that node."
+    "text": "@MostAadTech's node refines the coarse mesh from Pixal3D. It reads the same four views of the sheet: front, left, back, right.\n\nOne node does all three stages (512, 1024, 1536)."
    }
   },
   {
@@ -3403,17 +2601,17 @@
    ],
    "size": [
     440,
-    110
+    120
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "inputs": [],
    "outputs": [],
-   "title": "6 · Three stages",
+   "title": "6 · Clean-up",
    "properties": {},
    "widgets_values": [
-    "The mesh is refined at 512, then 1024. Each stage has its own sampler with 15 steps. With four views every stage takes about four times as long as with one.\n\n**Stage 3 (1536) is switched off:** nothing reads its result, so it does not run. To use it, drag the LATENT output of the Stage 3 sampler onto **Direct3D-V3 Decode** and set **Remesh Mesh** to 1536. On the monster that stage alone took 23 minutes with four views (RTX 5080).\n\nMeasured with the orc sheet on an RTX 5080 16 GB: about 11 minutes from sheet to GLB, 15.2 GB VRAM. The workflow adds 20 to 28 GB of RAM."
+    "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges."
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -3422,12 +2620,12 @@
    "id": 443,
    "type": "MarkdownNote",
    "pos": [
-    3220,
+    2460,
     440
    ],
    "size": [
     440,
-    110
+    100
    ],
    "flags": {},
    "order": 0,
@@ -3437,13 +2635,424 @@
    "title": "7 · Your model",
    "properties": {},
    "widgets_values": [
-    "**Remesh Mesh** closes the surface into one skin, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_MV_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "**Save GLB** writes `output/3d/D3D11_MV_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "**Remesh Mesh** closes the surface into one skin, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_MV_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "text": "**Save GLB** writes `output/3d/D3D11_MV_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
    }
+  },
+  {
+   "id": 470,
+   "type": "Direct3DV3_11_RefineMultiview",
+   "pos": [
+    1180,
+    660
+   ],
+   "size": [
+    460,
+    840
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1556
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1557
+    },
+    {
+     "name": "back_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 1559
+    },
+    {
+     "name": "back_mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": 1560
+    },
+    {
+     "name": "left_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 1561
+    },
+    {
+     "name": "left_mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": 1562
+    },
+    {
+     "name": "right_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 1563
+    },
+    {
+     "name": "right_mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": 1564
+    },
+    {
+     "name": "top_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "top_mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "bottom_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "bottom_mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": 1558
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1565,
+      1566,
+      1571
+     ]
+    },
+    {
+     "name": "file_path",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "title": "Direct3D-V3 1.1 Multi-View (MostAadTech)",
+   "properties": {
+    "Node name for S&R": "Direct3DV3_11_RefineMultiview"
+   },
+   "widgets_values": [
+    1536,
+    "512",
+    8,
+    4.0,
+    2026,
+    "fixed",
+    "8 GB",
+    "fast",
+    160000,
+    true,
+    false,
+    false,
+    "glb",
+    "Direct3D-V3-1.1",
+    "quality",
+    0,
+    0,
+    "fdg",
+    5.5,
+    0.0,
+    "off"
+   ]
+  },
+  {
+   "id": 486,
+   "type": "WTiVoNativeMeshToMesh",
+   "pos": [
+    1720,
+    1070
+   ],
+   "size": [
+    320,
+    290
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1566
+    },
+    {
+     "localized_name": "input_res",
+     "name": "input_res",
+     "type": "INT",
+     "widget": {
+      "name": "input_res"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "final_res",
+     "name": "final_res",
+     "type": "INT",
+     "widget": {
+      "name": "final_res"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_points",
+     "name": "proxy_points",
+     "type": "INT",
+     "widget": {
+      "name": "proxy_points"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_eps_scale",
+     "name": "proxy_eps_scale",
+     "type": "FLOAT",
+     "widget": {
+      "name": "proxy_eps_scale"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_feature_weight",
+     "name": "proxy_feature_weight",
+     "type": "FLOAT",
+     "widget": {
+      "name": "proxy_feature_weight"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "lambda_fill",
+     "name": "lambda_fill",
+     "type": "FLOAT",
+     "widget": {
+      "name": "lambda_fill"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "threads",
+     "name": "threads",
+     "type": "INT",
+     "widget": {
+      "name": "threads"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "thin_iso_vox",
+     "name": "thin_iso_vox",
+     "type": "FLOAT",
+     "widget": {
+      "name": "thin_iso_vox"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "faithc_component_mode",
+     "name": "faithc_component_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "faithc_component_mode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1568
+     ]
+    }
+   ],
+   "title": "WTiVo - Mesh Watertight",
+   "properties": {
+    "aux_id": "Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode",
+    "ver": "fb9e9ea6a7deec965d3a4bf43ba7a4a9ff3856f3",
+    "Node name for S&R": "WTiVoNativeMeshToMesh",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    1536,
+    1536,
+    12000000,
+    1.0,
+    1.5,
+    20.0,
+    32,
+    0.0,
+    "keep_all"
+   ]
+  },
+  {
+   "id": 482,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    2080,
+    660
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BOOLEAN",
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      1569
+     ]
+    }
+   ],
+   "title": "Watertight: true = WTiVo, false = Remesh",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "PrimitiveBoolean",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.7",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "widgets_values": [
+    true
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 487,
+   "type": "ComfySwitchNode",
+   "pos": [
+    2080,
+    820
+   ],
+   "size": [
+    320,
+    110
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1567
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1568
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1569
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "MESH",
+     "links": [
+      1570
+     ]
+    }
+   ],
+   "title": "Watertight or Remesh",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    true
+   ]
+  },
+  {
+   "id": 471,
+   "type": "MarkdownNote",
+   "pos": [
+    1180,
+    1580
+   ],
+   "size": [
+    460,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "color": "#432",
+   "bgcolor": "#653",
+   "widgets_values": [
+    "## Direct3D-V3 1.1 Multi-View, made by @MostAadTech\n\nOne node does all three stages (512, 1024, 1536) in its own worker and reads four views: front, left, back, right. It needs his node pack: https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run `setup.cmd` once).\n\n**Left and right:** the sheet order is front, left, back, right. \"Left\" means the model's own left side: it faces the left edge of the picture.\n\n**Not used:** the node also has `top_image` and `bottom_image` (with masks). They stay empty here.\n\n**Settings shipped:** `gpu_memory` 8 GB, `max_tokens` 160,000, `fit_large_meshes` on, `surface_cleanup` off, 8 steps per stage.\n\nMeasured on an RTX 5080 16 GB with this file as shipped (orc sheet, four views to 1536, fit on, WTiVo on): 809 s, about 12.0 GB of VRAM added, PC RAM peak 51.3 GB. An earlier test without the watertight step and with a Pixal3D base at 1024 (fit off) took 594 s.\n\nThe Pixal3D part is the heavy one: with his node in the 6 GB mode the card still peaked at 13.3 GB and the 48 GB PC ran out of RAM.\n\n**Quality (one test, orc):** his node to 1536 was crisper than the built-in nodes at 1024, but the back followed the sheet less closely."
+   ]
   }
  ],
  "links": [
@@ -3928,270 +3537,6 @@
    "IMAGE"
   ],
   [
-   1501,
-   406,
-   0,
-   410,
-   0,
-   "CLIP_VISION"
-  ],
-  [
-   1502,
-   92,
-   0,
-   410,
-   1,
-   "MESH"
-  ],
-  [
-   1503,
-   338,
-   0,
-   410,
-   2,
-   "IMAGE"
-  ],
-  [
-   1504,
-   192,
-   0,
-   410,
-   3,
-   "MASK"
-  ],
-  [
-   1505,
-   341,
-   0,
-   410,
-   4,
-   "IMAGE"
-  ],
-  [
-   1506,
-   348,
-   0,
-   410,
-   5,
-   "MASK"
-  ],
-  [
-   1507,
-   342,
-   0,
-   410,
-   6,
-   "IMAGE"
-  ],
-  [
-   1508,
-   351,
-   0,
-   410,
-   7,
-   "MASK"
-  ],
-  [
-   1509,
-   345,
-   0,
-   410,
-   8,
-   "IMAGE"
-  ],
-  [
-   1510,
-   353,
-   0,
-   410,
-   9,
-   "MASK"
-  ],
-  [
-   1511,
-   407,
-   0,
-   411,
-   0,
-   "MODEL"
-  ],
-  [
-   1512,
-   411,
-   0,
-   412,
-   0,
-   "MODEL"
-  ],
-  [
-   1513,
-   410,
-   0,
-   412,
-   1,
-   "CONDITIONING"
-  ],
-  [
-   1514,
-   410,
-   1,
-   412,
-   2,
-   "CONDITIONING"
-  ],
-  [
-   1515,
-   410,
-   2,
-   412,
-   3,
-   "LATENT"
-  ],
-  [
-   1516,
-   410,
-   0,
-   413,
-   0,
-   "CONDITIONING"
-  ],
-  [
-   1517,
-   412,
-   0,
-   413,
-   1,
-   "LATENT"
-  ],
-  [
-   1518,
-   408,
-   0,
-   414,
-   0,
-   "MODEL"
-  ],
-  [
-   1519,
-   414,
-   0,
-   415,
-   0,
-   "MODEL"
-  ],
-  [
-   1520,
-   413,
-   0,
-   415,
-   1,
-   "CONDITIONING"
-  ],
-  [
-   1521,
-   413,
-   1,
-   415,
-   2,
-   "CONDITIONING"
-  ],
-  [
-   1522,
-   413,
-   2,
-   415,
-   3,
-   "LATENT"
-  ],
-  [
-   1523,
-   413,
-   0,
-   416,
-   0,
-   "CONDITIONING"
-  ],
-  [
-   1524,
-   415,
-   0,
-   416,
-   1,
-   "LATENT"
-  ],
-  [
-   1525,
-   409,
-   0,
-   425,
-   0,
-   "MODEL"
-  ],
-  [
-   1526,
-   425,
-   0,
-   417,
-   0,
-   "MODEL"
-  ],
-  [
-   1527,
-   417,
-   0,
-   418,
-   0,
-   "MODEL"
-  ],
-  [
-   1528,
-   416,
-   0,
-   418,
-   1,
-   "CONDITIONING"
-  ],
-  [
-   1529,
-   416,
-   1,
-   418,
-   2,
-   "CONDITIONING"
-  ],
-  [
-   1530,
-   416,
-   2,
-   418,
-   3,
-   "LATENT"
-  ],
-  [
-   1531,
-   415,
-   0,
-   419,
-   0,
-   "LATENT"
-  ],
-  [
-   1532,
-   419,
-   0,
-   420,
-   0,
-   "MESH"
-  ],
-  [
-   1533,
-   420,
-   0,
-   421,
-   0,
-   "MESH"
-  ],
-  [
    1534,
    421,
    0,
@@ -4200,8 +3545,128 @@
    "MESH"
   ],
   [
-   1535,
-   419,
+   1556,
+   92,
+   0,
+   470,
+   0,
+   "MESH"
+  ],
+  [
+   1557,
+   338,
+   0,
+   470,
+   1,
+   "IMAGE"
+  ],
+  [
+   1558,
+   192,
+   0,
+   470,
+   12,
+   "MASK"
+  ],
+  [
+   1559,
+   342,
+   0,
+   470,
+   2,
+   "IMAGE"
+  ],
+  [
+   1560,
+   351,
+   0,
+   470,
+   3,
+   "MASK"
+  ],
+  [
+   1561,
+   341,
+   0,
+   470,
+   4,
+   "IMAGE"
+  ],
+  [
+   1562,
+   348,
+   0,
+   470,
+   5,
+   "MASK"
+  ],
+  [
+   1563,
+   345,
+   0,
+   470,
+   6,
+   "IMAGE"
+  ],
+  [
+   1564,
+   353,
+   0,
+   470,
+   7,
+   "MASK"
+  ],
+  [
+   1565,
+   470,
+   0,
+   420,
+   0,
+   "MESH"
+  ],
+  [
+   1566,
+   470,
+   0,
+   486,
+   0,
+   "MESH"
+  ],
+  [
+   1567,
+   420,
+   0,
+   487,
+   0,
+   "MESH"
+  ],
+  [
+   1568,
+   486,
+   0,
+   487,
+   1,
+   "MESH"
+  ],
+  [
+   1569,
+   482,
+   0,
+   487,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1570,
+   487,
+   0,
+   421,
+   0,
+   "MESH"
+  ],
+  [
+   1571,
+   470,
    0,
    431,
    0,
@@ -4282,75 +3747,41 @@
    "flags": {}
   },
   {
-   "id": 23,
-   "title": "Direct3D-V3 1.1: models and views",
+   "id": 28,
+   "title": "Result",
+   "bounding": [
+    2460,
+    580,
+    1700,
+    1260
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 29,
+   "title": "Direct3D-V3 1.1 Multi-View (MostAadTech nodes)",
    "bounding": [
     1160,
     580,
     500,
-    1260
+    1380
    ],
-   "color": "#8A8",
+   "color": "#3f789e",
+   "font_size": 24,
    "flags": {}
   },
   {
-   "id": 24,
-   "title": "Stage 1: 512",
+   "id": 30,
+   "title": "Clean-up: watertight or remesh",
    "bounding": [
     1700,
     580,
     720,
-    560
-   ],
-   "color": "#3f789e",
-   "flags": {}
-  },
-  {
-   "id": 25,
-   "title": "Stage 2: 1024",
-   "bounding": [
-    1700,
-    1180,
-    720,
-    660
-   ],
-   "color": "#3f789e",
-   "flags": {}
-  },
-  {
-   "id": 26,
-   "title": "Stage 3: 1536",
-   "bounding": [
-    2460,
-    580,
-    720,
-    660
-   ],
-   "color": "#3f789e",
-   "flags": {}
-  },
-  {
-   "id": 27,
-   "title": "Decode and clean-up",
-   "bounding": [
-    2460,
-    1280,
-    720,
-    560
+    940
    ],
    "color": "#88A",
-   "flags": {}
-  },
-  {
-   "id": 28,
-   "title": "Result",
-   "bounding": [
-    3220,
-    580,
-    1700,
-    1260
-   ],
-   "color": "#8A8",
+   "font_size": 24,
    "flags": {}
   }
  ],

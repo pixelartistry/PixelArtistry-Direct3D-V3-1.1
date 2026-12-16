@@ -1,8 +1,8 @@
 {
  "id": "4f837853-f20f-5568-b399-405359de4ad0",
  "revision": 0,
- "last_node_id": 500,
- "last_link_id": 1611,
+ "last_node_id": 560,
+ "last_link_id": 1753,
  "nodes": [
   {
    "id": 91,
@@ -345,7 +345,8 @@
      "type": "MASK",
      "links": [
       1240,
-      1603
+      1603,
+      1713
      ]
     }
    ],
@@ -1514,7 +1515,10 @@
      "links": [
       888,
       1260,
-      1602
+      1602,
+      1712,
+      1719,
+      1750
      ]
     },
     {
@@ -1613,10 +1617,10 @@
    "title": "PixelArtistry · Start here (Direct3D-V3 1.1 Trellis2)",
    "properties": {},
    "widgets_values": [
-    "## PixelArtistry · Direct3D-V3 1.1 · Low VRAM (MostAadTech's node)\n\n**What it does:** VecShape or TRELLIS.2 builds a coarse model from your picture. @MostAadTech's Direct3D-V3 1.1 node then sharpens its surface up to 1536, with a 6 GB and an 8 GB mode.\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture for the coarse model. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_LowVRAM_refined`, the refined mesh as one closed skin with 2 million faces. No texture.\n\n**Low VRAM:** the file ships with `gpu_memory` on `6 GB` and the coarse mesh on VecShape. Measured on an RTX 5080 16 GB with the dwarf: the whole run added about 5.2 GB of VRAM.\n\n**Needs:** MostAadTech's node pack https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run its `setup.cmd` once) with the Direct3D-V3 1.1 INT8 models, and the VecShape node pack.\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. VecShape needs the VecShape node pack and its model; with the switch on TRELLIS.2 nothing of it runs, but the nodes must be installed for the file to load without warnings.\n\n### Models for the TRELLIS.2 option\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n"
+    "## PixelArtistry · Direct3D-V3 1.1 · Low VRAM (MostAadTech's node)\n\n**What it does:** VecShape or TRELLIS.2 builds a coarse model from your picture. @MostAadTech's Direct3D-V3 1.1 node then sharpens its surface up to 1536, with a 6 GB and an 8 GB mode.\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture for the coarse model. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_LowVRAM_refined`, the refined mesh, practically closed, with 2 million faces. No texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Low VRAM:** the file ships with `gpu_memory` on `6 GB` and the coarse mesh on VecShape. Measured on an RTX 5080 16 GB with the dwarf, this file as shipped (one run): 6.4 minutes, about 8.1 GB of VRAM added (card peak 10.9 GB), PC RAM peak 43.6 GB. The final mesh had no open edges and was one piece. Without the watertight step an earlier setup added about 6.1 GB; the rest comes from the short Decimate step that cuts the watertight mesh to 2 million faces. Nothing was tested on a smaller card. The default path is: VecShape coarse mesh, @MostAadTech's node in 6 GB mode, WTiVo watertight, texture off.\n\n**Needs:** MostAadTech's node pack https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run its `setup.cmd` once) with the Direct3D-V3 1.1 INT8 models, the VecShape node pack and the WTiVo watertight pack. UltraTex and ComfyUI-GGUF are needed too, see **Texture**.\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on VecShape. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n### Models for the TRELLIS.2 option\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\n\n**Texture (optional):** switch **Texture** on in the yellow group and UltraTex paints the model. Needs the UltraTex nodes, ComfyUI-GGUF and their models. The two node packs must be installed even with **Texture** off, because ComfyUI checks the whole file before it starts. The models are only needed with it on. Saved as `output/3d/D3D11_LowVRAM_textured`.\n\n**Raw mesh:** the right-hand viewer shows the mesh straight from the node and saves it as a second, large GLB. Bypass that node if you do not need it."
    ],
    "widgets_values_named": {
-    "text": "## PixelArtistry · Direct3D-V3 1.1 · Trellis2 to Direct3D-V3 (native nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Only built-in nodes are used: no custom nodes.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "text": "## PixelArtistry · Direct3D-V3 1.1 · Low VRAM (MostAadTech's node)\n\n**What it does:** VecShape or TRELLIS.2 builds a coarse model from your picture. @MostAadTech's Direct3D-V3 1.1 node then sharpens its surface up to 1536, with a 6 GB and an 8 GB mode.\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture for the coarse model. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_LowVRAM_refined`, the refined mesh, practically closed, with 2 million faces. No texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Low VRAM:** the file ships with `gpu_memory` on `6 GB` and the coarse mesh on VecShape. Measured on an RTX 5080 16 GB with the dwarf, this file as shipped (one run): 6.4 minutes, about 8.1 GB of VRAM added (card peak 10.9 GB), PC RAM peak 43.6 GB. The final mesh had no open edges and was one piece. Without the watertight step an earlier setup added about 6.1 GB; the rest comes from the short Decimate step that cuts the watertight mesh to 2 million faces. Nothing was tested on a smaller card. The default path is: VecShape coarse mesh, @MostAadTech's node in 6 GB mode, WTiVo watertight, texture off.\n\n**Needs:** MostAadTech's node pack https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run its `setup.cmd` once) with the Direct3D-V3 1.1 INT8 models, the VecShape node pack and the WTiVo watertight pack. UltraTex and ComfyUI-GGUF are needed too, see **Texture**.\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on VecShape. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n### Models for the TRELLIS.2 option\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\n\n**Texture (optional):** switch **Texture** on in the yellow group and UltraTex paints the model. Needs the UltraTex nodes, ComfyUI-GGUF and their models. The two node packs must be installed even with **Texture** off, because ComfyUI checks the whole file before it starts. The models are only needed with it on. Saved as `output/3d/D3D11_LowVRAM_textured`.\n\n**Raw mesh:** the right-hand viewer shows the mesh straight from the node and saves it as a second, large GLB. Bypass that node if you do not need it."
    },
    "color": "#222",
    "bgcolor": "#000"
@@ -1921,7 +1925,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1529
+      1746
      ]
     }
    ],
@@ -1971,7 +1975,7 @@
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1529
+     "link": 1749
     }
    ],
    "outputs": [
@@ -1979,7 +1983,9 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1530
+      1530,
+      1711,
+      1716
      ]
     }
    ],
@@ -2097,7 +2103,7 @@
     ""
    ],
    "widgets_values_named": {
-    "filename_prefix": "3d/D3D11_refined",
+    "filename_prefix": "3d/D3D11_LowVRAM_refined",
     "image": ""
    },
    "title": "Save GLB (refined mesh)"
@@ -2115,7 +2121,7 @@
    ],
    "flags": {},
    "order": 22,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "mesh",
@@ -2204,7 +2210,7 @@
     ""
    ],
    "widgets_values_named": {
-    "filename_prefix": "3d/D3D11_raw",
+    "filename_prefix": "3d/D3D11_LowVRAM_raw",
     "image": ""
    },
    "title": "Save GLB (raw mesh, every face)"
@@ -2306,7 +2312,7 @@
     40
    ],
    "size": [
-    440,
+    700,
     110
    ],
    "flags": {},
@@ -2317,12 +2323,12 @@
    "title": "7 · Your model",
    "properties": {},
    "widgets_values": [
-    "**Remesh Mesh** closes the surface into one skin, **Decimate Mesh** brings it down to 2 million faces. The right-hand preview is the raw mesh straight from the node."
+    "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_LowVRAM_refined`. The right-hand preview is the raw mesh straight from the node."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "**Remesh Mesh** closes the surface into one skin, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "text": "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_LowVRAM_refined`. The right-hand preview is the raw mesh straight from the node."
    }
   },
   {
@@ -2390,7 +2396,8 @@
      "type": "MESH",
      "links": [
       1528,
-      1531
+      1531,
+      1745
      ]
     },
     {
@@ -2532,7 +2539,7 @@
      "name": "condition_image",
      "type": "IMAGE",
      "links": [
-      1606
+      1751
      ],
      "slot_index": 1
     }
@@ -2604,7 +2611,7 @@
    "type": "PreviewImage",
    "pos": [
     -560,
-    1940
+    2120
    ],
    "size": [
     340,
@@ -2617,7 +2624,7 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 1606
+     "link": 1753
     }
    ],
    "outputs": [],
@@ -2625,7 +2632,7 @@
     "Node name for S&R": "PreviewImage"
    },
    "widgets_values": [],
-   "title": "What VecShape sees"
+   "title": "VecShape: what it sees · TRELLIS.2: your picture"
   },
   {
    "id": 483,
@@ -2646,12 +2653,12 @@
    "title": "3 · VecShape",
    "properties": {},
    "widgets_values": [
-    "VecShape makes the coarse mesh: one closed surface, no holes. **What VecShape sees** shows the cut-out it works from.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
+    "VecShape makes the coarse mesh: one closed surface, no holes. The preview below shows the cut-out it works from; with the switch on TRELLIS.2 it shows your picture instead.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "VecShape makes the coarse mesh: one closed surface, no holes. **What VecShape sees** shows the cut-out it works from.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
+    "text": "VecShape makes the coarse mesh: one closed surface, no holes. The preview below shows the cut-out it works from; with the switch on TRELLIS.2 it shows your picture instead.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
    }
   },
   {
@@ -2685,7 +2692,8 @@
      "name": "BOOLEAN",
      "type": "BOOLEAN",
      "links": [
-      1609
+      1609,
+      1752
      ]
     }
    ],
@@ -2711,7 +2719,7 @@
    "type": "ComfySwitchNode",
    "pos": [
     540,
-    1050
+    1180
    ],
    "size": [
     500,
@@ -2776,11 +2784,11 @@
    "type": "MarkdownNote",
    "pos": [
     540,
-    1210
+    1340
    ],
    "size": [
     500,
-    170
+    200
    ],
    "flags": {},
    "order": 0,
@@ -2791,7 +2799,1879 @@
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values": [
-    "**VecShape** follows the picture more closely, gives one closed surface and needs less VRAM. **TRELLIS.2** is the alternative and needs no extra node pack.\n\nOnly the chosen one runs. VecShape needs the VecShape node pack and its model."
+    "**VecShape** follows the picture more closely, gives one closed surface and needs less VRAM. **TRELLIS.2** is the alternative. The file starts on VecShape.\n\nWith TRELLIS.2 chosen, VecShape does not run. ComfyUI still checks the whole file first, so the node packs and models of both sides must be in place.\n\n**Texture:** off by default, so the run stays light. Turn it on and UltraTex paints the model (about 3 minutes and more VRAM and RAM). The UltraTex nodes and ComfyUI-GGUF must be installed even with **Texture** off. The texture models are only needed with it on."
+   ]
+  },
+  {
+   "id": 545,
+   "type": "DecimateMesh",
+   "pos": [
+    4470,
+    860
+   ],
+   "size": [
+    283.337890625,
+    178
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1711
+    },
+    {
+     "localized_name": "target_face_count",
+     "name": "target_face_count",
+     "type": "INT",
+     "widget": {
+      "name": "target_face_count"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "placement_mode",
+     "name": "placement_mode",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "placement_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "line_quadric_weight",
+     "name": "placement_mode.line_quadric_weight",
+     "type": "FLOAT",
+     "widget": {
+      "name": "placement_mode.line_quadric_weight"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "feature_edge_quadric_weight",
+     "name": "placement_mode.feature_edge_quadric_weight",
+     "type": "FLOAT",
+     "widget": {
+      "name": "placement_mode.feature_edge_quadric_weight"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "feature_edge_min_dihedral_deg",
+     "name": "placement_mode.feature_edge_min_dihedral_deg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "placement_mode.feature_edge_min_dihedral_deg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "clamp_v_to_edge",
+     "name": "placement_mode.clamp_v_to_edge",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "placement_mode.clamp_v_to_edge"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1714
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "DecimateMesh"
+   },
+   "widgets_values": [
+    500000,
+    "qem",
+    0,
+    0,
+    30,
+    true
+   ],
+   "widgets_values_named": {
+    "target_face_count": 500000,
+    "placement_mode": "qem",
+    "placement_mode.line_quadric_weight": 0,
+    "placement_mode.feature_edge_quadric_weight": 0,
+    "placement_mode.feature_edge_min_dihedral_deg": 30,
+    "placement_mode.clamp_v_to_edge": true
+   },
+   "title": "Decimate, step 1 (500,000 faces)"
+  },
+  {
+   "id": 546,
+   "type": "UTXUnwrapMeshUVV25",
+   "pos": [
+    4160,
+    1350
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1714
+    },
+    {
+     "localized_name": "atlas_size",
+     "name": "atlas_size",
+     "type": "INT",
+     "widget": {
+      "name": "atlas_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "uv_mode",
+     "name": "uv_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "uv_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "padding",
+     "name": "padding",
+     "type": "INT",
+     "widget": {
+      "name": "padding"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "uv_mesh",
+     "name": "uv_mesh",
+     "type": "MESH",
+     "links": [
+      1701
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXUnwrapMeshUVV25"
+   },
+   "widgets_values": [
+    4096,
+    "comfy_gpu",
+    4
+   ],
+   "widgets_values_named": {
+    "atlas_size": 4096,
+    "uv_mode": "comfy_gpu",
+    "padding": 4
+   },
+   "title": "UV unwrap"
+  },
+  {
+   "id": 547,
+   "type": "UTXPrepareTextureV25",
+   "pos": [
+    4470,
+    1350
+   ],
+   "size": [
+    323.503515625,
+    306
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1701
+    },
+    {
+     "localized_name": "reference",
+     "name": "reference",
+     "type": "IMAGE",
+     "link": 1712
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": 1713
+    },
+    {
+     "localized_name": "runtime",
+     "name": "runtime",
+     "shape": 7,
+     "type": "UTX_RUNTIME_POLICY",
+     "link": null
+    },
+    {
+     "localized_name": "alignment",
+     "name": "alignment",
+     "type": "COMBO",
+     "widget": {
+      "name": "alignment"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mask_polarity",
+     "name": "mask_polarity",
+     "type": "COMBO",
+     "widget": {
+      "name": "mask_polarity"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "normal_mode",
+     "name": "normal_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "normal_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "normal_view_resolution",
+     "name": "normal_view_resolution",
+     "type": "COMBO",
+     "widget": {
+      "name": "normal_view_resolution"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "camera_fit",
+     "name": "camera_fit",
+     "type": "COMBO",
+     "widget": {
+      "name": "camera_fit"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image_margin_percent",
+     "name": "image_margin_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "image_margin_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image_padding_pixels",
+     "name": "image_padding_pixels",
+     "type": "INT",
+     "widget": {
+      "name": "image_padding_pixels"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "reference_zoom",
+     "name": "reference_zoom",
+     "type": "FLOAT",
+     "widget": {
+      "name": "reference_zoom"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "prepared_source",
+     "name": "prepared_source",
+     "type": "UTX_PREPARED_SOURCE_V23",
+     "links": [
+      1704
+     ]
+    },
+    {
+     "localized_name": "prepared_mesh",
+     "name": "prepared_mesh",
+     "type": "MESH",
+     "links": []
+    },
+    {
+     "localized_name": "normal_views_512",
+     "name": "normal_views_512",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "aligned_reference_512",
+     "name": "aligned_reference_512",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "aligned_mask_512",
+     "name": "aligned_mask_512",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXPrepareTextureV25"
+   },
+   "widgets_values": [
+    "front",
+    "foreground",
+    "auto_smooth",
+    1024,
+    "native_mesh_fit",
+    2,
+    8,
+    1
+   ],
+   "widgets_values_named": {
+    "alignment": "front",
+    "mask_polarity": "foreground",
+    "normal_mode": "auto_smooth",
+    "normal_view_resolution": 1024,
+    "camera_fit": "native_mesh_fit",
+    "image_margin_percent": 2,
+    "image_padding_pixels": 8,
+    "reference_zoom": 1
+   },
+   "title": "Prepare mesh + reference"
+  },
+  {
+   "id": 549,
+   "type": "UnetLoaderGGUF",
+   "pos": [
+    4160,
+    260
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1705
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "ComfyUI-GGUF",
+    "ver": "4dfc025e4be06ba9c210bd1189546f7af67f445d",
+    "Node name for S&R": "UnetLoaderGGUF"
+   },
+   "widgets_values": [
+    "flux-2-klein-base-9b-Q4_0.gguf"
+   ],
+   "widgets_values_named": {
+    "unet_name": "flux-2-klein-base-9b-Q4_0.gguf"
+   },
+   "title": "UltraTex: Klein base 9B (GGUF)"
+  },
+  {
+   "id": 550,
+   "type": "CLIPLoaderGGUF",
+   "pos": [
+    4160,
+    380
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1702,
+      1703
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "ComfyUI-GGUF",
+    "ver": "4dfc025e4be06ba9c210bd1189546f7af67f445d",
+    "Node name for S&R": "CLIPLoaderGGUF"
+   },
+   "widgets_values": [
+    "Qwen3-8B-Q6_K.gguf",
+    "flux2"
+   ],
+   "widgets_values_named": {
+    "clip_name": "Qwen3-8B-Q6_K.gguf",
+    "type": "flux2"
+   },
+   "title": "UltraTex: Qwen3 8B (GGUF)"
+  },
+  {
+   "id": 551,
+   "type": "VAELoader",
+   "pos": [
+    4160,
+    530
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      1706
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae.safetensors"
+   },
+   "title": "UltraTex: Flux2 VAE"
+  },
+  {
+   "id": 552,
+   "type": "UTXTextEncode",
+   "pos": [
+    4470,
+    260
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1702
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      1707
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   },
+   "title": "Positive (leave empty)"
+  },
+  {
+   "id": 553,
+   "type": "UTXTextEncode",
+   "pos": [
+    4470,
+    500
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1703
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      1708
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   },
+   "title": "Negative (leave empty)"
+  },
+  {
+   "id": 554,
+   "type": "UTXGenerateTextureViewsV23",
+   "pos": [
+    4960,
+    260
+   ],
+   "size": [
+    305.98984375,
+    498
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "UTX_PREPARED_SOURCE_V23",
+     "link": 1704
+    },
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 1705
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 1706
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 1707
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "shape": 7,
+     "type": "CONDITIONING",
+     "link": 1708
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "lora_strength",
+     "name": "lora_strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "lora_strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "decoder_name",
+     "name": "decoder_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "decoder_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "task",
+     "name": "task",
+     "type": "COMBO",
+     "widget": {
+      "name": "task"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "view_resolution",
+     "name": "view_resolution",
+     "type": "INT",
+     "widget": {
+      "name": "view_resolution"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "view_count",
+     "name": "view_count",
+     "type": "COMBO",
+     "widget": {
+      "name": "view_count"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "guidance",
+     "name": "guidance",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guidance"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sparse_retention",
+     "name": "sparse_retention",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sparse_retention"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "extra_angle_mode",
+     "name": "extra_angle_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "extra_angle_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "extra_denoise",
+     "name": "extra_denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "extra_denoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "extra_steps",
+     "name": "extra_steps",
+     "type": "INT",
+     "widget": {
+      "name": "extra_steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tiled_decode",
+     "name": "tiled_decode",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "tiled_decode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "UTX_VIEW_COLLECTION",
+     "name": "UTX_VIEW_COLLECTION",
+     "type": "UTX_VIEW_COLLECTION",
+     "links": [
+      1710
+     ]
+    },
+    {
+     "localized_name": "all_views_512",
+     "name": "all_views_512",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "contact_sheet",
+     "name": "contact_sheet",
+     "type": "IMAGE",
+     "links": [
+      1718
+     ]
+    },
+    {
+     "localized_name": "generation_setup_to_bake",
+     "name": "generation_setup_to_bake",
+     "type": "UTX_TEXTURE_SETUP",
+     "links": [
+      1709
+     ]
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXGenerateTextureViewsV23"
+   },
+   "widgets_values": [
+    "ultratex_flux2.safetensors",
+    1,
+    "ultratex_flux2_decoder.pt",
+    "albedo",
+    1024,
+    10,
+    0,
+    "fixed",
+    25,
+    4,
+    1,
+    0.2,
+    "guided",
+    0.55,
+    16,
+    true
+   ],
+   "widgets_values_named": {
+    "lora_name": "ultratex_flux2.safetensors",
+    "lora_strength": 1,
+    "decoder_name": "ultratex_flux2_decoder.pt",
+    "task": "albedo",
+    "view_resolution": 1024,
+    "view_count": 10,
+    "seed": 0,
+    "control_after_generate": "fixed",
+    "steps": 25,
+    "guidance": 4,
+    "denoise": 1,
+    "sparse_retention": 0.2,
+    "extra_angle_mode": "guided",
+    "extra_denoise": 0.55,
+    "extra_steps": 16,
+    "tiled_decode": true
+   },
+   "title": "Generate texture views"
+  },
+  {
+   "id": 555,
+   "type": "UTXFastSurfaceTextureBaker",
+   "pos": [
+    5300,
+    260
+   ],
+   "size": [
+    328.0357421875,
+    250
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "albedo_setup",
+     "name": "albedo_setup",
+     "type": "UTX_TEXTURE_SETUP",
+     "link": 1709
+    },
+    {
+     "localized_name": "albedo_views",
+     "name": "albedo_views",
+     "type": "UTX_VIEW_COLLECTION",
+     "link": 1710
+    },
+    {
+     "localized_name": "mr_setup",
+     "name": "mr_setup",
+     "shape": 7,
+     "type": "UTX_TEXTURE_SETUP",
+     "link": null
+    },
+    {
+     "localized_name": "mr_views",
+     "name": "mr_views",
+     "shape": 7,
+     "type": "UTX_VIEW_COLLECTION",
+     "link": null
+    },
+    {
+     "localized_name": "texture_size",
+     "name": "texture_size",
+     "type": "COMBO",
+     "widget": {
+      "name": "texture_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "completion",
+     "name": "completion",
+     "type": "COMBO",
+     "widget": {
+      "name": "completion"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "upscale_mode",
+     "name": "upscale_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1715
+     ]
+    },
+    {
+     "localized_name": "glb",
+     "name": "glb",
+     "type": "FILE_3D_GLB",
+     "links": []
+    },
+    {
+     "localized_name": "base_color",
+     "name": "base_color",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "roughness",
+     "name": "roughness",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "metallic",
+     "name": "metallic",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "localized_name": "observed_coverage",
+     "name": "observed_coverage",
+     "type": "MASK",
+     "links": []
+    },
+    {
+     "localized_name": "report",
+     "name": "report",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "aux_id": "Mstafa-awad/UltraTex-ComfyUI-nodes",
+    "ver": "4dea3ff0c61e0ec0aa82808ffe2299f14089db92",
+    "Node name for S&R": "UTXFastSurfaceTextureBaker"
+   },
+   "widgets_values": [
+    2048,
+    "surface_fill",
+    "fast_detail",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "texture_size": 2048,
+    "completion": "surface_fill",
+    "upscale_mode": "fast_detail",
+    "device": "auto"
+   },
+   "title": "Bake texture"
+  },
+  {
+   "id": 556,
+   "type": "SaveGLB",
+   "pos": [
+    5660,
+    650
+   ],
+   "size": [
+    330,
+    380
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+     "link": 1721
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "PREVIEW_3D",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "SaveGLB"
+   },
+   "widgets_values": [
+    "3d/D3D11_LowVRAM_textured",
+    ""
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "3d/D3D11_LowVRAM_textured",
+    "image": ""
+   },
+   "title": "Save textured model"
+  },
+  {
+   "id": 557,
+   "type": "Preview3DAdvanced",
+   "pos": [
+    6010,
+    260
+   ],
+   "size": [
+    350,
+    800
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_3d",
+     "name": "model_3d",
+     "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+     "link": 1723
+    },
+    {
+     "localized_name": "model_3d_info",
+     "name": "model_3d_info",
+     "shape": 7,
+     "type": "LOAD3D_MODEL_INFO",
+     "link": null
+    },
+    {
+     "localized_name": "camera_info",
+     "name": "camera_info",
+     "shape": 7,
+     "type": "LOAD3D_CAMERA",
+     "link": null
+    },
+    {
+     "localized_name": "viewport_state",
+     "name": "viewport_state",
+     "type": "LOAD_3D",
+     "widget": {
+      "name": "viewport_state"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "model_3d",
+     "name": "model_3d",
+     "type": "FILE_3D",
+     "links": []
+    },
+    {
+     "localized_name": "model_3d_info",
+     "name": "model_3d_info",
+     "type": "LOAD3D_MODEL_INFO",
+     "links": []
+    },
+    {
+     "localized_name": "camera_info",
+     "name": "camera_info",
+     "type": "LOAD3D_CAMERA",
+     "links": []
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "links": []
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "Preview3DAdvanced"
+   },
+   "widgets_values": [
+    "",
+    1024,
+    1024
+   ],
+   "widgets_values_named": {
+    "viewport_state": "",
+    "width": 1024,
+    "height": 1024
+   },
+   "title": "Textured mesh"
+  },
+  {
+   "id": 558,
+   "type": "PreviewImage",
+   "pos": [
+    5660,
+    260
+   ],
+   "size": [
+    330,
+    330
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 1724
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {}
+    },
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "PreviewImage"
+   },
+   "title": "Texture views"
+  },
+  {
+   "id": 488,
+   "type": "MarkdownNote",
+   "pos": [
+    4140,
+    40
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "8 · Low poly",
+   "properties": {},
+   "widgets_values": [
+    "Only with **Texture** on: the 2 million face model is brought down to 500,000 faces and gets its UV layout. UltraTex paints this mesh."
+   ],
+   "color": "#432",
+   "bgcolor": "#653",
+   "widgets_values_named": {
+    "text": "Only with **Texture** on: the 2 million face model is brought down to 500,000 faces and gets its UV layout. UltraTex paints this mesh."
+   }
+  },
+  {
+   "id": 489,
+   "type": "MarkdownNote",
+   "pos": [
+    4940,
+    40
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "9 · Texture",
+   "properties": {},
+   "widgets_values": [
+    "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run and the preview shows the plain model."
+   ],
+   "color": "#432",
+   "bgcolor": "#653",
+   "widgets_values_named": {
+    "text": "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run and the preview shows the plain model."
+   }
+  },
+  {
+   "id": 481,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    540,
+    1050
+   ],
+   "size": [
+    500,
+    80
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BOOLEAN",
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      1717,
+      1720
+     ]
+    }
+   ],
+   "title": "Texture: true = UltraTex, false = no texture",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "PrimitiveBoolean",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.7",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "widgets_values": [
+    false
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 497,
+   "type": "ComfySwitchNode",
+   "pos": [
+    5300,
+    650
+   ],
+   "size": [
+    330,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1716
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1715
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1717
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "MESH",
+     "links": [
+      1721,
+      1722
+     ]
+    }
+   ],
+   "title": "Textured model (or plain, texture off)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    false
+   ]
+  },
+  {
+   "id": 499,
+   "type": "ComfySwitchNode",
+   "pos": [
+    5300,
+    810
+   ],
+   "size": [
+    330,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1719
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1718
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1720
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "IMAGE",
+     "links": [
+      1724
+     ]
+    }
+   ],
+   "title": "Texture views (or your picture, texture off)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    false
+   ]
+  },
+  {
+   "id": 560,
+   "type": "MeshToFile3D",
+   "pos": [
+    5300,
+    990
+   ],
+   "size": [
+    330,
+    80
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1722
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model_3d",
+     "type": "FILE_3D_GLB",
+     "links": [
+      1723
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "MeshToFile3D"
+   },
+   "title": "Mesh to 3D file (for the preview)"
+  },
+  {
+   "id": 486,
+   "type": "WTiVoNativeMeshToMesh",
+   "pos": [
+    1640,
+    780
+   ],
+   "size": [
+    320,
+    290
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1745
+    },
+    {
+     "localized_name": "input_res",
+     "name": "input_res",
+     "type": "INT",
+     "widget": {
+      "name": "input_res"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "final_res",
+     "name": "final_res",
+     "type": "INT",
+     "widget": {
+      "name": "final_res"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_points",
+     "name": "proxy_points",
+     "type": "INT",
+     "widget": {
+      "name": "proxy_points"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_eps_scale",
+     "name": "proxy_eps_scale",
+     "type": "FLOAT",
+     "widget": {
+      "name": "proxy_eps_scale"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "proxy_feature_weight",
+     "name": "proxy_feature_weight",
+     "type": "FLOAT",
+     "widget": {
+      "name": "proxy_feature_weight"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "lambda_fill",
+     "name": "lambda_fill",
+     "type": "FLOAT",
+     "widget": {
+      "name": "lambda_fill"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "threads",
+     "name": "threads",
+     "type": "INT",
+     "widget": {
+      "name": "threads"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "thin_iso_vox",
+     "name": "thin_iso_vox",
+     "type": "FLOAT",
+     "widget": {
+      "name": "thin_iso_vox"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "faithc_component_mode",
+     "name": "faithc_component_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "faithc_component_mode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1747
+     ]
+    }
+   ],
+   "title": "WTiVo - Mesh Watertight",
+   "properties": {
+    "aux_id": "Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode",
+    "ver": "fb9e9ea6a7deec965d3a4bf43ba7a4a9ff3856f3",
+    "Node name for S&R": "WTiVoNativeMeshToMesh",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    1536,
+    1536,
+    12000000,
+    1.0,
+    1.5,
+    20.0,
+    32,
+    0.0,
+    "keep_all"
+   ]
+  },
+  {
+   "id": 482,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    2000,
+    430
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BOOLEAN",
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      1748
+     ]
+    }
+   ],
+   "title": "Watertight: true = WTiVo, false = Remesh",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "PrimitiveBoolean",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.7",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "widgets_values": [
+    true
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 487,
+   "type": "ComfySwitchNode",
+   "pos": [
+    2000,
+    590
+   ],
+   "size": [
+    320,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1746
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1747
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1748
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "MESH",
+     "links": [
+      1749
+     ]
+    }
+   ],
+   "title": "Watertight or Remesh",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    true
+   ]
+  },
+  {
+   "id": 466,
+   "type": "ComfySwitchNode",
+   "pos": [
+    -560,
+    1940
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1750
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1751
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1752
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "IMAGE",
+     "links": [
+      1753
+     ]
+    }
+   ],
+   "title": "Preview: VecShape input or your picture",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    true
    ]
   }
  ],
@@ -3221,14 +5101,6 @@
    "MESH"
   ],
   [
-   1529,
-   420,
-   0,
-   421,
-   0,
-   "MESH"
-  ],
-  [
    1530,
    421,
    0,
@@ -3285,14 +5157,6 @@
    "VECSHAPE_LATENTS"
   ],
   [
-   1606,
-   461,
-   1,
-   463,
-   0,
-   "IMAGE"
-  ],
-  [
    1607,
    92,
    0,
@@ -3331,6 +5195,270 @@
    247,
    0,
    "MESH"
+  ],
+  [
+   1701,
+   546,
+   0,
+   547,
+   0,
+   "MESH"
+  ],
+  [
+   1702,
+   550,
+   0,
+   552,
+   0,
+   "CLIP"
+  ],
+  [
+   1703,
+   550,
+   0,
+   553,
+   0,
+   "CLIP"
+  ],
+  [
+   1704,
+   547,
+   0,
+   554,
+   0,
+   "UTX_PREPARED_SOURCE_V23"
+  ],
+  [
+   1705,
+   549,
+   0,
+   554,
+   1,
+   "MODEL"
+  ],
+  [
+   1706,
+   551,
+   0,
+   554,
+   2,
+   "VAE"
+  ],
+  [
+   1707,
+   552,
+   0,
+   554,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   1708,
+   553,
+   0,
+   554,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   1709,
+   554,
+   3,
+   555,
+   0,
+   "UTX_TEXTURE_SETUP"
+  ],
+  [
+   1710,
+   554,
+   0,
+   555,
+   1,
+   "UTX_VIEW_COLLECTION"
+  ],
+  [
+   1711,
+   421,
+   0,
+   545,
+   0,
+   "MESH"
+  ],
+  [
+   1712,
+   122,
+   0,
+   547,
+   1,
+   "IMAGE"
+  ],
+  [
+   1713,
+   248,
+   0,
+   547,
+   2,
+   "MASK"
+  ],
+  [
+   1714,
+   545,
+   0,
+   546,
+   0,
+   "MESH"
+  ],
+  [
+   1715,
+   555,
+   0,
+   497,
+   1,
+   "MESH"
+  ],
+  [
+   1716,
+   421,
+   0,
+   497,
+   0,
+   "MESH"
+  ],
+  [
+   1717,
+   481,
+   0,
+   497,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1718,
+   554,
+   2,
+   499,
+   1,
+   "IMAGE"
+  ],
+  [
+   1719,
+   122,
+   0,
+   499,
+   0,
+   "IMAGE"
+  ],
+  [
+   1720,
+   481,
+   0,
+   499,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1721,
+   497,
+   0,
+   556,
+   0,
+   "MESH"
+  ],
+  [
+   1722,
+   497,
+   0,
+   560,
+   0,
+   "MESH"
+  ],
+  [
+   1723,
+   560,
+   0,
+   557,
+   0,
+   "FILE_3D_GLB"
+  ],
+  [
+   1724,
+   499,
+   0,
+   558,
+   0,
+   "IMAGE"
+  ],
+  [
+   1745,
+   470,
+   0,
+   486,
+   0,
+   "MESH"
+  ],
+  [
+   1746,
+   420,
+   0,
+   487,
+   0,
+   "MESH"
+  ],
+  [
+   1747,
+   486,
+   0,
+   487,
+   1,
+   "MESH"
+  ],
+  [
+   1748,
+   482,
+   0,
+   487,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1749,
+   487,
+   0,
+   421,
+   0,
+   "MESH"
+  ],
+  [
+   1750,
+   122,
+   0,
+   466,
+   0,
+   "IMAGE"
+  ],
+  [
+   1751,
+   461,
+   1,
+   466,
+   1,
+   "IMAGE"
+  ],
+  [
+   1752,
+   480,
+   0,
+   466,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1753,
+   466,
+   0,
+   463,
+   0,
+   "IMAGE"
   ]
  ],
  "groups": [
@@ -3444,12 +5572,12 @@
   },
   {
    "id": 23,
-   "title": "Decode and clean-up",
+   "title": "Clean-up: watertight or remesh",
    "bounding": [
     1620,
     180,
     720,
-    560
+    940
    ],
    "color": "#88A",
    "flags": {}
@@ -3506,14 +5634,53 @@
   },
   {
    "id": 28,
-   "title": "Choose here: coarse mesh",
+   "title": "Choose here: coarse mesh, texture",
    "bounding": [
     520,
     840,
     540,
-    560
+    720
    ],
    "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 29,
+   "title": "UltraTex models",
+   "bounding": [
+    4140,
+    180,
+    760,
+    570
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 30,
+   "title": "Texture mesh: decimate and unwrap",
+   "bounding": [
+    4140,
+    780,
+    760,
+    1040
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 31,
+   "title": "UltraTex: paint and bake · textured result",
+   "bounding": [
+    4940,
+    180,
+    1440,
+    960
+   ],
+   "color": "#8A8",
    "font_size": 24,
    "flags": {}
   }

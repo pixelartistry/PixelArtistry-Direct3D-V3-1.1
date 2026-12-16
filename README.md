@@ -4,18 +4,21 @@
 
 **Direct3D-V3 1.1** refines a coarse 3D model against your picture, up to a 1536 grid. It is built into ComfyUI since version 0.49.0, it reads up to four views, and with MostAadTech's new node it runs with far less VRAM.
 
-This page holds the four workflows from my video and one installer. Everything was measured on one PC: **RTX 5080 16 GB, 48 GB RAM, Windows 11, ComfyUI 0.49.0**, one seed per comparison. What was not tested is listed at the end; please read it.
+This page holds the five workflows from my video and one installer. Every number was measured on one PC: **RTX 5080 16 GB, 48 GB RAM, Windows 11, ComfyUI 0.49.0**, one seed per comparison. The workflow table shows one final run of each file as it ships, on 16 December 2026. Other figures come from earlier setups, and I name the setup next to each. Each file was run once, on one character. What was not tested is listed at the end; please read it.
 
 ## Which workflow?
 
-| Workflow | What it does | Measured on my PC |
+| Workflow | What it does | One final run of the file as it ships (RTX 5080 16 GB, 48 GB RAM) |
 |---|---|---|
-| **01 Full Quality** | ComfyUI's built-in Direct3D-V3 1.1 nodes, three stages (512, 1024, 1536). Coarse mesh from TRELLIS.2 or VecShape, by one switch. | Dwarf: about 8.5 minutes from picture to model, VRAM full at 15.2 GB |
-| **02 Pixal3D MultiView** | One sheet with front, right, back and left. Pixal3D builds the base from four views and Direct3D-V3 reads the same four. Built-in nodes only. Stops at 1024. | Orc: 11.7 minutes, 14.6 GB VRAM, adds 20 to 28 GB of RAM |
-| **03 Low VRAM** | MostAadTech's Direct3D-V3 1.1 node in its 6 GB mode at 1536. Coarse mesh from VecShape (default) or TRELLIS.2. **Start here on a small card.** | Dwarf: 4.2 minutes, about 6.1 GB of VRAM added |
-| **04 Watertight + Texture** | The low-VRAM chain, then WTiVo closes the mesh and UltraTex paints it. | Dwarf: 11.1 minutes, about 8.2 GB of VRAM added, RAM peak 51 GB |
+| **01 Full Quality** | ComfyUI's built-in Direct3D-V3 1.1 nodes, three stages (512, 1024, 1536). Coarse mesh from TRELLIS.2 (default) or VecShape, by one switch. Then WTiVo closes the mesh (on by default; one switch goes to Remesh). | Dwarf, TRELLIS.2 coarse mesh, WTiVo on: **12.2 minutes**, about **13.1 GB VRAM added** (card peak 15.1 GB), RAM peak 38.7 GB. Mesh closed, 1 piece. |
+| **02 Pixal3D MultiView** | One sheet with front, left, back and right, in that order. Pixal3D builds the base from four views (base at 1536), then MostAadTech's multiview node refines to 1536 against the same four views (8 GB mode, 160,000 tokens, fit on, 8 steps per stage). Then WTiVo (on by default) or Remesh. His node also has top and bottom inputs; they are not used here. | Orc sheet, WTiVo on: **13.5 minutes**, about **12.0 GB VRAM added** (card peak 14.6 GB), **RAM peak 51.3 GB**. Mesh: 15 open edges, 29 pieces. **RAM warning: above 48 GB, Windows swapped to disk. Close other programs; 64 GB is safer.** |
+| **03 Low VRAM** | MostAadTech's node, 6 GB mode, 1536. Coarse mesh from VecShape (default) or TRELLIS.2, by one switch. WTiVo on by default. Optional UltraTex texture, off by default. Also saves the raw mesh as a second, large GLB. **Start here on a small card.** | Dwarf, VecShape, 6 GB mode, WTiVo on, texture off: **6.4 minutes**, about **8.1 GB VRAM added** (card peak 10.9 GB), RAM peak 43.6 GB. Mesh closed, 1 piece. |
+| **04 Watertight + Texture** | MostAadTech's node with `gpu_memory` on auto. Coarse mesh from VecShape (default) or TRELLIS.2, WTiVo on by default, UltraTex always. | Dwarf, VecShape, WTiVo, UltraTex: **11.2 minutes**, about **8.4 GB VRAM added** (card peak 10.0 GB), **RAM peak 51.3 GB**. Mesh: 7 open edges, 2 pieces. **RAM warning: above 48 GB, Windows swapped to disk. Close other programs; 64 GB is safer.** |
+| **05 Native Single or MultiView** (optional) | Built-in nodes only, no custom node pack, no watertight (Remesh). Switch *Views*: a single picture with TRELLIS.2 (default) or a four-view sheet with Pixal3D. Switch *Final detail*: 1536 (default) or 1024. | Single view to 1536 (dwarf): **11.3 minutes**, about **13.8 GB VRAM added**, RAM peak 25.1 GB, mesh closed, 17 pieces. Four views to 1024 (orc): **11.4 minutes**, about **13.3 GB VRAM added**, RAM peak 39.5 GB, mesh closed, 376 pieces. Four views to 1536 was not run with this file. |
 
-Workflows 01, 03 and 04 take **two pictures**: your color picture, and a grey clay version of it that Direct3D-V3 reads. No clay version? Load the color picture in both places. A workflow that makes the clay picture is on the [Direct3D-V3 1.0 page](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3) (`PixelArtistry_Direct3D_07_Clay_Image`).
+**Practically closed, not guaranteed watertight.** WTiVo closes the mesh, then the cut down to 2 million faces can open a few edges again: 7 open edges in 04 and 15 in 02 here. 01 and 03 ended with none. Open edges are not the whole story either: 02 and 05 (orc) also leave many small loose pieces.
+
+Workflows 01, 03 and 04, and 05 with a single picture, take **two pictures**: your color picture, and a grey clay version of it that Direct3D-V3 reads. No clay version? Load the color picture in both places. A workflow that makes the clay picture is on the [Direct3D-V3 1.0 page](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3) (`PixelArtistry_Direct3D_07_Clay_Image`). Workflows 02 and 05 (four views) take one sheet instead: front, left, back and right in a row, as in the sample `PA_orc_sheet.png`.
 
 ## What 1.1 changes
 
@@ -40,15 +43,19 @@ With only the front view, the back of a model is guessed. With four views it fol
 
 ![Orc from behind: front view only on the left, four views on the right](docs/images/orc_front_only_vs_four_views.jpg)
 
-- Orc to 1024: 453 s with the front view only, 645 s with four views.
-- A heavy character costs much more: a monster with scales took 17 minutes to 1024 and 45 minutes to 1536. That is why workflow 02 stops at 1024.
-- The workflow adds 20 to 28 GB of RAM. Close your browser first on a 48 GB PC.
+These figures are from the built-in four-view chain (Pixal3D base, built-in Direct3D-V3 nodes to 1024), which is now in workflow 05, not 02:
+
+- Orc to 1024: 453 s with the front view only, 645 s with four views (Pixal3D base 1024). The former workflow 02 (orc, to 1024, Pixal3D base 1536) took 700 s at 14.6 GB.
+- A heavy character costs much more: a monster with scales, four views, took 17 minutes to 1024 and 45 minutes to 1536. For four views in workflow 05, switch *Final detail* off (1024).
+- That chain adds 20 to 28 GB of RAM. Close your browser first on a 48 GB PC.
+
+Workflow 02 now refines with MostAadTech's multiview node. One test, orc, to 1536 (8 GB mode, fit off, Pixal3D base 1024, no watertight, no remesh): 594 s. It was crisper than the built-in nodes at 1024, but the back followed the sheet less closely. In his 6 GB mode (574 s, fit on, 80,000 tokens) the card peaked at 13.3 GB and the 48 GB PC ran out of RAM (50.7 GB reported). The final run of workflow 02 is in the table at the top: 809 s with WTiVo on, fit on and a Pixal3D base at 1536.
 
 ## Low VRAM
 
 ![Dwarf: built-in nodes, MostAadTech's node in the 8 GB mode and in the 6 GB mode](docs/images/dwarf_mostaadtech_vs_builtin.jpg)
 
-Workflow 03 exactly as it ships, on the dwarf: **250 s from picture to model, and about 6.1 GB of VRAM on top of what the desktop already used** (9.0 GB card peak with 2.9 GB idle). Step by step, each measured alone: VecShape about 5.5 GB, MostAadTech's node in the 6 GB mode about 4.1 GB.
+Workflow 03 in an earlier setup, without watertight and without texture, on the dwarf: **250 s from picture to model, and about 6.1 GB of VRAM on top of what the desktop already used** (9.0 GB card peak with 2.9 GB idle, RAM peak 43.8 GB). Step by step, each measured alone: VecShape about 5.5 GB, MostAadTech's node in the 6 GB mode about 4.1 GB. VecShape, his node (6 GB mode, 80,000 tokens, fit off) and WTiVo in one job: 335 s, about 5.2 GB added. Workflow 03 as it ships now (WTiVo on by default, texture off) took **381 s (6.4 minutes) and added about 8.1 GB** of VRAM, card peak 10.9 GB. The extra 2 GB over the earlier setup comes mostly from the short step that cuts the watertight mesh down to 2 million faces; the Direct3D step itself added about 4.3 GB. Without the watertight step, the earlier setup added about 6.1 GB.
 
 That was measured on a 16 GB card. **It was not tested on a real 6 or 8 GB card.**
 
@@ -62,7 +69,7 @@ MostAadTech's node against the built-in nodes, same mesh and picture:
 
 - The step counts differ (his default 8 against 15), so this is not a like-for-like speed test.
 - Detail is on par or better. His meshes have fewer than half the open edges and many more small loose pieces; watertight or remesh removes both.
-- In the 6 GB mode a heavy character is shrunk to fit (`fit_large_meshes` on, as the workflow ships). With fit off the node stops on such a character.
+- In the 6 GB mode a heavy character is shrunk to fit (`fit_large_meshes` on, as workflow 03 is set). With fit off the node stops on such a character.
 - The 8 GB mode sets no limit on a bigger card.
 - His node re-centres the model and scales it to 95 %. The built-in nodes keep its size.
 
@@ -70,15 +77,16 @@ MostAadTech's node against the built-in nodes, same mesh and picture:
 
 ![Dwarf: before watertight, watertight at 1536, watertight at 1024](docs/images/dwarf_watertight.jpg)
 
-- **WTiVo at 1536** closes the mesh (225 open edges before, 0 after) and keeps the detail. At 1024 it is twice as fast, but the eyes lose their irises.
-- **UltraTex** paints 10 views from your color picture and bakes a 2048 color map.
+- **Watertight is a post step in workflows 01 to 04.** WTiVo is on by default; one switch goes to the faster Remesh. Workflow 05 has Remesh only.
+- **WTiVo at 1536** closes the mesh (225 open edges before, 0 after) and keeps the detail. On its own it took 134 to 162 s on the dwarf, so about 2 minutes more. At 1024 it is twice as fast, but the eyes lose their irises.
+- **UltraTex** paints 10 views from your color picture and bakes a 2048 color map. Workflow 04 always does it; workflow 03 only with its *Texture* switch on (off by default). In the final run on the dwarf it left a small white, unpainted patch on the neck behind the ear, and the eyes are slightly blurry up close.
 
 ![Dwarf textured with UltraTex](docs/images/dwarf_ultratex.jpg)
 
 ## Install (Windows)
 
 1. [ComfyUI-Easy-Install](https://github.com/Tavris1/ComfyUI-Easy-Install) or another portable ComfyUI, **updated to 0.49.0 or newer**.
-2. For workflows 03 and 04: **64-bit Python 3.12** on the PC ([python.org](https://www.python.org/downloads/windows/), keep "py launcher" ticked). MostAadTech's node builds its own Python environment with it, so ComfyUI's packages stay untouched.
+2. For workflows 02, 03 and 04: **64-bit Python 3.12** on the PC ([python.org](https://www.python.org/downloads/windows/), keep "py launcher" ticked). MostAadTech's node builds its own Python environment with it, so ComfyUI's packages stay untouched.
 3. On this page: **Code > Download ZIP**. Unzip it into `ComfyUI-Easy-Install\Add-Ons\`.
 4. Close ComfyUI and double-click `Install-Direct3D-V3-1.1.bat`.
 
@@ -86,12 +94,13 @@ The installer asks about each part, so you only get what your workflow needs:
 
 | Part | Needed by |
 |---|---|
-| Direct3D-V3 1.1 model files for the built-in nodes (Comfy-Org, no account needed) | 01, 02 |
-| TRELLIS.2 and Pixal3D base models | 01 (TRELLIS.2), 02 (Pixal3D) |
-| MostAadTech's Direct3D-V3 1.1 nodes and their models | 03, 04 |
-| VecShape nodes and model | the coarse-mesh switch in 01, 03, 04 |
-| WTiVo watertight nodes | 04 |
-| UltraTex nodes, ComfyUI-GGUF and the texture models | 04 |
+| Direct3D-V3 1.1 model files for the built-in nodes (Comfy-Org, no account needed) | 01, 05 |
+| TRELLIS.2 model | 01, 03, 04, 05 |
+| Pixal3D multiview model | 02, 05 |
+| MostAadTech's Direct3D-V3 1.1 nodes and their models, and 64-bit Python 3.12 | 02, 03, 04 |
+| VecShape nodes and model | 01, 03, 04 |
+| WTiVo watertight nodes | 01, 02, 03, 04 |
+| UltraTex nodes, ComfyUI-GGUF and the texture models | 04, and 03 for its texture switch |
 
 - It saves the package list of ComfyUI's Python before and after, installs only packages that are missing and never changes the version of one you already have.
 - Files and node folders that are already there are kept. Safe to run twice.
@@ -99,22 +108,27 @@ The installer asks about each part, so you only get what your workflow needs:
 - `Install-Direct3D-V3-1.1.bat DryRun` downloads nothing and only shows the plan.
 - Models in another folder (`extra_model_paths.yaml`)? Run `set "D3D_MODELS=D:\your\models"` first, in the same console. Files already in either models folder are kept.
 
-**Workflow 01 contains the VecShape nodes** for its switch. Without the VecShape pack ComfyUI reports them as missing when you open the file, even if you only use TRELLIS.2.
+**Install every part a file contains.** ComfyUI checks the whole file before it starts, also the side a switch does not use. This comes from reading ComfyUI's code (`execution.py`), not from a test of mine. So:
+
+- A missing node pack stops the whole run, also when the switch leaves it out. Workflow 01 needs the VecShape pack even on TRELLIS.2, and workflow 03 needs the UltraTex and ComfyUI-GGUF packs even with *Texture* off.
+- The model files of both sides of the coarse-mesh switch (and of *Views* in 05) must be in place.
+- In workflow 03 with *Texture* off and only the texture model files missing, ComfyUI reports errors for the texture outputs and still runs the rest.
+- Workflow 05 needs no custom node pack, but all three sample pictures (`PA_monster.png`, `PA_monster_clay.png`, `PA_orc_sheet.png`) must be in `ComfyUI\input`, for both of its branches.
 
 ## What was tested, and what was not
 
 Tested on the PC named above:
 
-- All numbers and images on this page.
-- All four workflow files load in ComfyUI 0.49.0 without missing nodes or errors.
-- Workflow 03 exactly as it ships, end to end.
-- Workflow 01 with the switch on VecShape, end to end. With TRELLIS.2 it ran before the switch was added.
-- Workflow 02 end to end with the orc sheet.
-- Workflow 04 end to end with VecShape, watertight and UltraTex, in a version that still had a second texture option. That option was removed afterwards; the UltraTex path is unchanged.
+- All numbers and images on this page, each with the setup named next to it. The five files were each run once in their final form.
+- All five workflow files load in ComfyUI 0.49.0 without missing nodes.
+- The installer's dry run.
 
 Not tested:
 
+- **Pressing Run in the editor on the five files.** Each file was run once as it ships, as a job built from the file, with only the input pictures changed. More than one run per file and more than one character per file were not tested.
+- **Four views to 1536 in workflow 05.**
 - **A real install with the installer.** Only its dry run was tested, on a PC where every part was already there: it found each part, kept everything, and all download links answered. No download, node pack install or model conversion has been run with this file. Its steps come from two earlier installers of mine that were tested on this PC.
+- How ComfyUI treats missing node packs and models behind a switch: that comes from reading its code.
 - Any other GPU; real 6, 8 or 12 GB cards; a PC with 32 GB RAM or less; Windows 10; Linux.
 - More than one seed per comparison.
 - MostAadTech's node and the built-in nodes at the same step count.

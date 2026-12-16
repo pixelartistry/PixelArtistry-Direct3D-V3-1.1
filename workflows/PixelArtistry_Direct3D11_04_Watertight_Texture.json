@@ -2,7 +2,7 @@
  "id": "4f837853-f20f-5568-b399-405359de4ad0",
  "revision": 0,
  "last_node_id": 559,
- "last_link_id": 1634,
+ "last_link_id": 1638,
  "nodes": [
   {
    "id": 91,
@@ -346,7 +346,7 @@
      "links": [
       1240,
       1603,
-      1633
+      1637
      ]
     }
    ],
@@ -675,7 +675,7 @@
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1611
+     "link": 1615
     }
    ],
    "outputs": [
@@ -1515,7 +1515,8 @@
       888,
       1260,
       1602,
-      1632
+      1611,
+      1636
      ]
     },
     {
@@ -1614,10 +1615,10 @@
    "title": "PixelArtistry · Start here (Direct3D-V3 1.1 Trellis2)",
    "properties": {},
    "widgets_values": [
-    "# Direct3D-V3 1.1 · Watertight and textured\n\nPicture in, textured model out, with @MostAadTech's Direct3D-V3 1.1 node.\n\n1. **Coarse mesh** from VecShape or TRELLIS.2.\n2. **Direct3D-V3 1.1** adds the detail at 1536 (his node, with 6 GB and 8 GB modes).\n3. **Watertight** closes the mesh (WTiVo), or Remesh for a faster run.\n4. **Texture** with UltraTex (@MostAadTech's UTX nodes).\n\nThe two switches are in the yellow group **Choose here**.\n\n**Two pictures:** the color picture on top, and a grey clay version of it below for Direct3D-V3.\n\n**Saved to** `ComfyUI/output/3d/`: `D3D11_Textured_highres` (2 million faces, no texture) and `D3D11_Textured_textured` (500,000 faces with texture).\n\n**Needs:** the node packs for Direct3D-V3 1.1 (MostAadTech), VecShape, WTiVo watertight and UltraTex."
+    "# Direct3D-V3 1.1 · Watertight and textured\n\nPicture in, textured model out, with @MostAadTech's Direct3D-V3 1.1 node.\n\n1. **Coarse mesh** from VecShape or TRELLIS.2.\n2. **Direct3D-V3 1.1** adds the detail at 1536 (his node, with 6 GB and 8 GB modes).\n3. **Watertight** closes the mesh (WTiVo), or Remesh for a faster run.\n4. **Texture** with UltraTex (@MostAadTech's UTX nodes).\n\nThe two switches are in the yellow group **Choose here**.\n\n**Two pictures:** the color picture on top, and a gray clay version of it below for Direct3D-V3.\n\n**Saved to** `ComfyUI/output/3d/`: `D3D11_Textured_highres` (2 million faces, no texture) and `D3D11_Textured_textured` (500,000 faces with texture).\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, VecShape, WTiVo, UltraTex: 11.2 minutes, about 8.4 GB of VRAM added (card peak 10.0 GB). The final 2-million-face mesh had 7 open edges and 2 pieces.\n\n**RAM warning:** the PC RAM peak was 51.3 GB, above the 48 GB installed, so Windows swapped to disk. Close other programs first. 64 GB of RAM is safer.\n\n**Needs:** the node packs for Direct3D-V3 1.1 (MostAadTech), VecShape, WTiVo watertight, UltraTex and ComfyUI-GGUF."
    ],
    "widgets_values_named": {
-    "text": "## PixelArtistry · Direct3D-V3 1.1 · Trellis2 to Direct3D-V3 (native nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Only built-in nodes are used: no custom nodes.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "text": "# Direct3D-V3 1.1 · Watertight and textured\n\nPicture in, textured model out, with @MostAadTech's Direct3D-V3 1.1 node.\n\n1. **Coarse mesh** from VecShape or TRELLIS.2.\n2. **Direct3D-V3 1.1** adds the detail at 1536 (his node, with 6 GB and 8 GB modes).\n3. **Watertight** closes the mesh (WTiVo), or Remesh for a faster run.\n4. **Texture** with UltraTex (@MostAadTech's UTX nodes).\n\nThe two switches are in the yellow group **Choose here**.\n\n**Two pictures:** the color picture on top, and a gray clay version of it below for Direct3D-V3.\n\n**Saved to** `ComfyUI/output/3d/`: `D3D11_Textured_highres` (2 million faces, no texture) and `D3D11_Textured_textured` (500,000 faces with texture).\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, VecShape, WTiVo, UltraTex: 11.2 minutes, about 8.4 GB of VRAM added (card peak 10.0 GB). The final 2-million-face mesh had 7 open edges and 2 pieces.\n\n**RAM warning:** the PC RAM peak was 51.3 GB, above the 48 GB installed, so Windows swapped to disk. Close other programs first. 64 GB of RAM is safer.\n\n**Needs:** the node packs for Direct3D-V3 1.1 (MostAadTech), VecShape, WTiVo watertight, UltraTex and ComfyUI-GGUF."
    },
    "color": "#222",
    "bgcolor": "#000"
@@ -1878,7 +1879,7 @@
    ],
    "size": [
     440,
-    100
+    110
    ],
    "flags": {},
    "order": 69,
@@ -1888,10 +1889,10 @@
    "title": "4 · Structure and shape",
    "properties": {},
    "widgets_values": [
-    "Two samplers build the coarse model: a rough block shape first (**Preview 3D** shows it early in the run), then the detailed shape that Direct3D-V3 refines.\n\nNot happy with the shape? Change the **seed** of the first KSampler and run again."
+    "Two samplers build the TRELLIS.2 coarse mesh: a rough block shape first, then the detailed shape. The **Coarse mesh** preview shows the mesh that goes to Direct3D-V3, from TRELLIS.2 or VecShape, as the switch says.\n\nNot happy with the TRELLIS.2 shape? Change the **seed** of the first KSampler and run again."
    ],
    "widgets_values_named": {
-    "text": "Two samplers build the coarse model: a rough block shape first (**Preview 3D** shows it early in the run), then the detailed shape that Direct3D-V3 refines.\n\nNot happy with the shape? Change the **seed** of the first KSampler and run again."
+    "text": "Two samplers build the TRELLIS.2 coarse mesh: a rough block shape first, then the detailed shape. The **Coarse mesh** preview shows the mesh that goes to Direct3D-V3, from TRELLIS.2 or VecShape, as the switch says.\n\nNot happy with the TRELLIS.2 shape? Change the **seed** of the first KSampler and run again."
    },
    "color": "#432",
    "bgcolor": "#653"
@@ -1922,7 +1923,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1613
+      1617
      ]
     }
    ],
@@ -1972,7 +1973,7 @@
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1616
+     "link": 1620
     }
    ],
    "outputs": [
@@ -1981,7 +1982,7 @@
      "type": "MESH",
      "links": [
       1530,
-      1631
+      1635
      ]
     }
    ],
@@ -2099,7 +2100,7 @@
     ""
    ],
    "widgets_values_named": {
-    "filename_prefix": "3d/D3D11_refined",
+    "filename_prefix": "3d/D3D11_Textured_highres",
     "image": ""
    },
    "title": "Save GLB (refined mesh)"
@@ -2206,7 +2207,7 @@
     ""
    ],
    "widgets_values_named": {
-    "filename_prefix": "3d/D3D11_raw",
+    "filename_prefix": "3d/D3D11_Textured_raw",
     "image": ""
    },
    "title": "Save GLB (raw mesh, every face)"
@@ -2319,12 +2320,12 @@
    "title": "7 · Your model",
    "properties": {},
    "widgets_values": [
-    "**WTiVo** (or **Remesh Mesh**) closes the surface, **Decimate Mesh** brings it down to 2 million faces. The right-hand preview is the raw mesh straight from the node."
+    "**WTiVo** (or **Remesh Mesh**) closes the surface, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_Textured_highres`.\n\nThe second Save GLB (`D3D11_Textured_raw`) is switched off. Switch it on (Ctrl + B) to also keep the raw mesh straight from Direct3D-V3."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "**Remesh Mesh** closes the surface into one skin, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "text": "**WTiVo** (or **Remesh Mesh**) closes the surface, **Decimate Mesh** brings it down to 2 million faces, **Save GLB** writes `output/3d/D3D11_Textured_highres`.\n\nThe second Save GLB (`D3D11_Textured_raw`) is switched off. Switch it on (Ctrl + B) to also keep the raw mesh straight from Direct3D-V3."
    }
   },
   {
@@ -2393,7 +2394,7 @@
      "links": [
       1528,
       1531,
-      1612
+      1616
      ]
     },
     {
@@ -2448,7 +2449,7 @@
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values": [
-    "## Direct3D-V3 1.1 Refine, made by @MostAadTech\n\nOne node does all three stages (512, 1024, 1536) in its own worker. It needs his node pack: https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run `setup.cmd` once).\n\n**gpu_memory**\n- `auto` picks by your card.\n- `8 GB`: up to 150,000 tokens (200,000 on cards above 9 GB). It sets no hard limit, so a large model uses more on a bigger card.\n- `6 GB`: 80,000 tokens, the worker stays under 5.4 GB. For 6 GB cards his README recommends resolution 1024.\n\n**For best quality** (his advice): `surface_cleanup` off, `fit_large_meshes` off, `max_tokens` 160,000 in the 8 GB mode or 80,000 in the 6 GB mode. With fit off the node stops when a model needs more tokens than that; turn fit on and it shrinks the model instead.\n\nThis file ships with cleanup off, `max_tokens` 0 (automatic) and fit on, so it does not stop on a large model.\n\nMeasured on an RTX 5080 16 GB, dwarf, 1536: 6 GB mode 118 s with the card peaking at 6.7 GB, 8 GB mode 156 s at 11.3 GB."
+    "## Direct3D-V3 1.1 Refine, made by @MostAadTech\n\nOne node does all three stages (512, 1024, 1536) in its own worker. It needs his node pack: https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (run `setup.cmd` once).\n\n**gpu_memory**\n- `auto` picks by your card.\n- `8 GB`: up to 150,000 tokens (200,000 on cards above 9 GB). It sets no hard limit, so a large model uses more on a bigger card.\n- `6 GB`: 80,000 tokens, the worker stays under 5.4 GB. For 6 GB cards his README recommends resolution 1024.\n\n**For best quality** (his advice): `surface_cleanup` off, `fit_large_meshes` off, `max_tokens` 160,000 in the 8 GB mode or 80,000 in the 6 GB mode. With fit off the node stops when a model needs more tokens than that; turn fit on and it shrinks the model instead.\n\nThis file ships with `gpu_memory` auto, cleanup off, `max_tokens` 0 (automatic) and fit on, so it does not stop on a large model.\n\nMeasured on an RTX 5080 16 GB, dwarf, 1536: 6 GB mode 118 s with the card peaking at 6.7 GB, 8 GB mode 156 s at 11.3 GB."
    ]
   },
   {
@@ -2535,7 +2536,7 @@
      "name": "condition_image",
      "type": "IMAGE",
      "links": [
-      1606
+      1612
      ],
      "slot_index": 1
     }
@@ -2607,7 +2608,7 @@
    "type": "PreviewImage",
    "pos": [
     -560,
-    1940
+    2120
    ],
    "size": [
     340,
@@ -2620,7 +2621,7 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 1606
+     "link": 1614
     }
    ],
    "outputs": [],
@@ -2628,7 +2629,7 @@
     "Node name for S&R": "PreviewImage"
    },
    "widgets_values": [],
-   "title": "What VecShape sees"
+   "title": "VecShape: what it sees · TRELLIS.2: your picture"
   },
   {
    "id": 483,
@@ -2649,12 +2650,12 @@
    "title": "3 · VecShape",
    "properties": {},
    "widgets_values": [
-    "VecShape makes the coarse mesh: one closed surface, no holes. **What VecShape sees** shows the cut-out it works from.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
+    "VecShape makes the coarse mesh when the switch **Coarse mesh** is on (the default): one closed surface, no holes. The preview below shows the cut-out it works from; with the switch on TRELLIS.2 it shows your picture instead.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "VecShape makes the coarse mesh: one closed surface, no holes. **What VecShape sees** shows the cut-out it works from.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
+    "text": "VecShape makes the coarse mesh when the switch **Coarse mesh** is on (the default): one closed surface, no holes. The preview below shows the cut-out it works from; with the switch on TRELLIS.2 it shows your picture instead.\n\nNot happy with the shape? Change the **seed** of the sampler and run again."
    }
   },
   {
@@ -2688,7 +2689,8 @@
      "name": "BOOLEAN",
      "type": "BOOLEAN",
      "links": [
-      1609
+      1609,
+      1613
      ]
     }
    ],
@@ -2740,7 +2742,7 @@
      "name": "BOOLEAN",
      "type": "BOOLEAN",
      "links": [
-      1615
+      1619
      ]
     }
    ],
@@ -2807,11 +2809,75 @@
      "type": "MESH",
      "links": [
       1610,
-      1611
+      1615
      ]
     }
    ],
    "title": "Coarse mesh for Direct3D-V3",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    true
+   ]
+  },
+  {
+   "id": 466,
+   "type": "ComfySwitchNode",
+   "pos": [
+    -560,
+    1940
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1611
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 1612
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1613
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "IMAGE",
+     "links": [
+      1614
+     ]
+    }
+   ],
+   "title": "Preview: VecShape input or your picture",
    "properties": {
     "cnr_id": "comfy-core",
     "ver": "0.45.4",
@@ -2846,7 +2912,7 @@
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values": [
-    "## Switches\n\n**Coarse mesh:** VecShape follows the picture more closely and gives one closed surface. TRELLIS.2 is the alternative.\n\n**Watertight:** WTiVo closes every hole after Direct3D-V3 (about 2 minutes more). Remesh is faster but leaves a few open edges."
+    "## Switches\n\n**Coarse mesh:** VecShape (the default) follows the picture more closely and gives one closed surface. TRELLIS.2 is the alternative.\n\n**Watertight:** WTiVo (the default) closes every hole after Direct3D-V3 (about 2 minutes more). Remesh is faster but leaves a few open edges. WTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nUltraTex always paints the texture at the end.\n\nWith TRELLIS.2 chosen, VecShape does not run. ComfyUI still checks the whole file first, so the node packs and models of both sides must be in place."
    ]
   },
   {
@@ -2868,7 +2934,7 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH",
-     "link": 1612
+     "link": 1616
     },
     {
      "localized_name": "input_res",
@@ -2958,7 +3024,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1614
+      1618
      ]
     }
    ],
@@ -3005,14 +3071,14 @@
      "name": "on_false",
      "shape": 7,
      "type": "MESH",
-     "link": 1613
+     "link": 1617
     },
     {
      "localized_name": "on_true",
      "name": "on_true",
      "shape": 7,
      "type": "MESH",
-     "link": 1614
+     "link": 1618
     },
     {
      "localized_name": "switch",
@@ -3021,7 +3087,7 @@
      "widget": {
       "name": "switch"
      },
-     "link": 1615
+     "link": 1619
     }
    ],
    "outputs": [
@@ -3030,7 +3096,7 @@
      "name": "output",
      "type": "MESH",
      "links": [
-      1616
+      1620
      ]
     }
    ],
@@ -3068,7 +3134,7 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH",
-     "link": 1631
+     "link": 1635
     },
     {
      "localized_name": "target_face_count",
@@ -3131,7 +3197,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1634
+      1638
      ]
     }
    ],
@@ -3181,7 +3247,7 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH",
-     "link": 1634
+     "link": 1638
     },
     {
      "localized_name": "atlas_size",
@@ -3217,7 +3283,7 @@
      "name": "uv_mesh",
      "type": "MESH",
      "links": [
-      1617
+      1621
      ]
     }
    ],
@@ -3261,20 +3327,20 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH",
-     "link": 1617
+     "link": 1621
     },
     {
      "localized_name": "reference",
      "name": "reference",
      "type": "IMAGE",
-     "link": 1632
+     "link": 1636
     },
     {
      "localized_name": "mask",
      "name": "mask",
      "shape": 7,
      "type": "MASK",
-     "link": 1633
+     "link": 1637
     },
     {
      "localized_name": "runtime",
@@ -3362,7 +3428,7 @@
      "name": "prepared_source",
      "type": "UTX_PREPARED_SOURCE_V23",
      "links": [
-      1620
+      1624
      ]
     },
     {
@@ -3452,7 +3518,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      1621
+      1625
      ]
     }
    ],
@@ -3513,8 +3579,8 @@
      "name": "CLIP",
      "type": "CLIP",
      "links": [
-      1618,
-      1619
+      1622,
+      1623
      ]
     }
    ],
@@ -3568,7 +3634,7 @@
      "name": "VAE",
      "type": "VAE",
      "links": [
-      1622
+      1626
      ]
     }
    ],
@@ -3608,7 +3674,7 @@
      "localized_name": "clip",
      "name": "clip",
      "type": "CLIP",
-     "link": 1618
+     "link": 1622
     },
     {
      "localized_name": "text",
@@ -3626,7 +3692,7 @@
      "name": "CONDITIONING",
      "type": "CONDITIONING",
      "links": [
-      1623
+      1627
      ]
     }
    ],
@@ -3666,7 +3732,7 @@
      "localized_name": "clip",
      "name": "clip",
      "type": "CLIP",
-     "link": 1619
+     "link": 1623
     },
     {
      "localized_name": "text",
@@ -3684,7 +3750,7 @@
      "name": "CONDITIONING",
      "type": "CONDITIONING",
      "links": [
-      1624
+      1628
      ]
     }
    ],
@@ -3724,32 +3790,32 @@
      "localized_name": "source",
      "name": "source",
      "type": "UTX_PREPARED_SOURCE_V23",
-     "link": 1620
+     "link": 1624
     },
     {
      "localized_name": "model",
      "name": "model",
      "type": "MODEL",
-     "link": 1621
+     "link": 1625
     },
     {
      "localized_name": "vae",
      "name": "vae",
      "type": "VAE",
-     "link": 1622
+     "link": 1626
     },
     {
      "localized_name": "positive",
      "name": "positive",
      "type": "CONDITIONING",
-     "link": 1623
+     "link": 1627
     },
     {
      "localized_name": "negative",
      "name": "negative",
      "shape": 7,
      "type": "CONDITIONING",
-     "link": 1624
+     "link": 1628
     },
     {
      "localized_name": "lora_name",
@@ -3893,7 +3959,7 @@
      "name": "UTX_VIEW_COLLECTION",
      "type": "UTX_VIEW_COLLECTION",
      "links": [
-      1626
+      1630
      ]
     },
     {
@@ -3907,7 +3973,7 @@
      "name": "contact_sheet",
      "type": "IMAGE",
      "links": [
-      1629
+      1633
      ]
     },
     {
@@ -3915,7 +3981,7 @@
      "name": "generation_setup_to_bake",
      "type": "UTX_TEXTURE_SETUP",
      "links": [
-      1625
+      1629
      ]
     }
    ],
@@ -3985,13 +4051,13 @@
      "localized_name": "albedo_setup",
      "name": "albedo_setup",
      "type": "UTX_TEXTURE_SETUP",
-     "link": 1625
+     "link": 1629
     },
     {
      "localized_name": "albedo_views",
      "name": "albedo_views",
      "type": "UTX_VIEW_COLLECTION",
-     "link": 1626
+     "link": 1630
     },
     {
      "localized_name": "mr_setup",
@@ -4050,7 +4116,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1627
+      1631
      ]
     },
     {
@@ -4058,7 +4124,7 @@
      "name": "glb",
      "type": "FILE_3D_GLB",
      "links": [
-      1628
+      1632
      ]
     },
     {
@@ -4066,7 +4132,7 @@
      "name": "base_color",
      "type": "IMAGE",
      "links": [
-      1630
+      1634
      ]
     },
     {
@@ -4136,7 +4202,7 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
-     "link": 1627
+     "link": 1631
     },
     {
      "localized_name": "filename_prefix",
@@ -4172,7 +4238,7 @@
     ""
    ],
    "widgets_values_named": {
-    "filename_prefix": "3d/D3D11_LowPoly_textured",
+    "filename_prefix": "3d/D3D11_Textured_textured",
     "image": ""
    },
    "title": "Save textured model"
@@ -4196,7 +4262,7 @@
      "localized_name": "model_3d",
      "name": "model_3d",
      "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
-     "link": 1628
+     "link": 1632
     },
     {
      "localized_name": "model_3d_info",
@@ -4312,7 +4378,7 @@
      "localized_name": "images",
      "name": "images",
      "type": "IMAGE",
-     "link": 1629
+     "link": 1633
     }
    ],
    "outputs": [
@@ -4353,7 +4419,7 @@
      "localized_name": "images",
      "name": "images",
      "type": "IMAGE",
-     "link": 1630
+     "link": 1634
     }
    ],
    "outputs": [
@@ -4394,12 +4460,12 @@
    "title": "8 · Low poly",
    "properties": {},
    "widgets_values": [
-    "The 2 million face model is brought down to 500,000 faces and gets its UV layout. UltraTex paints this mesh.\n\nLighter game mesh wanted? Lower `target_face_count` in **Decimate for texturing**."
+    "The 2 million face model is brought down to 500,000 faces and gets its UV layout. UltraTex paints this mesh.\n\nLighter game mesh wanted? Lower `target_face_count` in **Decimate, step 1**."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "Two decimate steps: 2 million → 500,000 → your budget. Two steps keep the outline better than one big jump.\n\n**UV unwrap** then gives the low-poly mesh the layout the texture is baked into."
+    "text": "The 2 million face model is brought down to 500,000 faces and gets its UV layout. UltraTex paints this mesh.\n\nLighter game mesh wanted? Lower `target_face_count` in **Decimate, step 1**."
    }
   },
   {
@@ -4426,7 +4492,7 @@
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "UltraTex paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nNo texture wanted? Select the two UltraTex groups and bypass them (Ctrl + B)."
+    "text": "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nNo texture wanted? Use the Low VRAM workflow."
    }
   }
  ],
@@ -4912,14 +4978,6 @@
    "VECSHAPE_LATENTS"
   ],
   [
-   1606,
-   461,
-   1,
-   463,
-   0,
-   "IMAGE"
-  ],
-  [
    1607,
    92,
    0,
@@ -4953,6 +5011,38 @@
   ],
   [
    1611,
+   122,
+   0,
+   466,
+   0,
+   "IMAGE"
+  ],
+  [
+   1612,
+   461,
+   1,
+   466,
+   1,
+   "IMAGE"
+  ],
+  [
+   1613,
+   480,
+   0,
+   466,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1614,
+   466,
+   0,
+   463,
+   0,
+   "IMAGE"
+  ],
+  [
+   1615,
    484,
    0,
    247,
@@ -4960,7 +5050,7 @@
    "MESH"
   ],
   [
-   1612,
+   1616,
    470,
    0,
    486,
@@ -4968,7 +5058,7 @@
    "MESH"
   ],
   [
-   1613,
+   1617,
    420,
    0,
    487,
@@ -4976,7 +5066,7 @@
    "MESH"
   ],
   [
-   1614,
+   1618,
    486,
    0,
    487,
@@ -4984,7 +5074,7 @@
    "MESH"
   ],
   [
-   1615,
+   1619,
    482,
    0,
    487,
@@ -4992,7 +5082,7 @@
    "BOOLEAN"
   ],
   [
-   1616,
+   1620,
    487,
    0,
    421,
@@ -5000,7 +5090,7 @@
    "MESH"
   ],
   [
-   1617,
+   1621,
    546,
    0,
    547,
@@ -5008,7 +5098,7 @@
    "MESH"
   ],
   [
-   1618,
+   1622,
    550,
    0,
    552,
@@ -5016,7 +5106,7 @@
    "CLIP"
   ],
   [
-   1619,
+   1623,
    550,
    0,
    553,
@@ -5024,7 +5114,7 @@
    "CLIP"
   ],
   [
-   1620,
+   1624,
    547,
    0,
    554,
@@ -5032,7 +5122,7 @@
    "UTX_PREPARED_SOURCE_V23"
   ],
   [
-   1621,
+   1625,
    549,
    0,
    554,
@@ -5040,7 +5130,7 @@
    "MODEL"
   ],
   [
-   1622,
+   1626,
    551,
    0,
    554,
@@ -5048,7 +5138,7 @@
    "VAE"
   ],
   [
-   1623,
+   1627,
    552,
    0,
    554,
@@ -5056,7 +5146,7 @@
    "CONDITIONING"
   ],
   [
-   1624,
+   1628,
    553,
    0,
    554,
@@ -5064,7 +5154,7 @@
    "CONDITIONING"
   ],
   [
-   1625,
+   1629,
    554,
    3,
    555,
@@ -5072,7 +5162,7 @@
    "UTX_TEXTURE_SETUP"
   ],
   [
-   1626,
+   1630,
    554,
    0,
    555,
@@ -5080,7 +5170,7 @@
    "UTX_VIEW_COLLECTION"
   ],
   [
-   1627,
+   1631,
    555,
    0,
    556,
@@ -5088,7 +5178,7 @@
    "MESH"
   ],
   [
-   1628,
+   1632,
    555,
    1,
    557,
@@ -5096,7 +5186,7 @@
    "FILE_3D_GLB"
   ],
   [
-   1629,
+   1633,
    554,
    2,
    558,
@@ -5104,7 +5194,7 @@
    "IMAGE"
   ],
   [
-   1630,
+   1634,
    555,
    2,
    559,
@@ -5112,7 +5202,7 @@
    "IMAGE"
   ],
   [
-   1631,
+   1635,
    421,
    0,
    545,
@@ -5120,7 +5210,7 @@
    "MESH"
   ],
   [
-   1632,
+   1636,
    122,
    0,
    547,
@@ -5128,7 +5218,7 @@
    "IMAGE"
   ],
   [
-   1633,
+   1637,
    248,
    0,
    547,
@@ -5136,7 +5226,7 @@
    "MASK"
   ],
   [
-   1634,
+   1638,
    545,
    0,
    546,

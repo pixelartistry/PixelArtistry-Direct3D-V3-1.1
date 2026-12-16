@@ -14,10 +14,10 @@ rem    1. checks that your ComfyUI is 0.49.0 or newer,
 rem    2. downloads the model files for the built-in nodes from Comfy-Org on
 rem       Hugging Face (not gated, no account needed) into ComfyUI\models,
 rem    3. installs the optional parts you say Y to (see below),
-rem    4. copies the four PixelArtistry workflows and the sample images.
+rem    4. copies the five PixelArtistry workflows and the sample images.
 rem
 rem  Optional parts, each asked separately and each only if it is not there yet:
-rem    A. MostAadTech's Direct3D-V3 1.1 nodes (workflows 03 and 04)
+rem    A. MostAadTech's Direct3D-V3 1.1 nodes (workflows 02, 03 and 04)
 rem       Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes (MIT), pinned commit.
 rem       His own setup builds a PRIVATE Python runtime inside the node folder
 rem       (.runtime, about 7.7 GB) and downloads the INT8 stage models
@@ -29,9 +29,10 @@ rem       Mstafa-awad/VecShape-ComfyUI-nodes (MIT), pinned commit. The model
 rem       (wushuang98/VecShape, MIT) is downloaded once (17.4 GB) and converted
 rem       to the 4.7 GB INT8 folder models\VecShape_int8 with the nodes' own
 rem       tools\quantize_vecshape.py; the 17.4 GB are deleted afterwards.
-rem    C. WTiVo watertight nodes (workflow 04)
+rem    C. WTiVo watertight nodes (workflows 01, 02, 03 and 04)
 rem       Mstafa-awad/WTiVo-WatertightVoxel-ComfyuiNode (GPL-3.0-or-later), pinned commit.
-rem    D. UltraTex texture nodes and models (workflow 04)
+rem    D. UltraTex texture nodes and models (workflows 03 and 04; workflow 03
+rem       loads the nodes although its texture switch is off by default)
 rem       Mstafa-awad/UltraTex-ComfyUI-nodes ("UltraTex Modular", GPL-3.0) and
 rem       city96/ComfyUI-GGUF (Apache-2.0), pinned commits. Models: UltraTex LoRA
 rem       and decoder (Yibo-Zhang/UltraTex on ModelScope), FLUX.2 VAE
@@ -41,6 +42,9 @@ rem
 rem  Models for the built-in nodes: Direct3D-V3 1.1 by DreamTech (MIT), repacked
 rem  by Comfy-Org. Its image encoder is Meta's DINOv3 ViT-H+ (DINOv3 License).
 rem  TRELLIS.2 (MIT) and Pixal3D as base models, BiRefNet, MoGe.
+rem  Which workflow uses which of these: the Direct3D-V3 1.1 files of the built-in
+rem  nodes 01 and 05, the TRELLIS.2 model 01, 03, 04 and 05, the Pixal3D model
+rem  02 and 05. Workflow 05 uses built-in nodes only (no optional part).
 rem
 rem  Safety rules for the optional parts: part A runs in its own runtime and
 rem  adds nothing to ComfyUI's Python except "trimesh" if it is missing. For
@@ -189,14 +193,14 @@ set "OPT_D3=" & set "OPT_VS=" & set "OPT_WT=" & set "OPT_UT="
 if defined ALL set "GET_INT8=1" & set "GET_T2=1" & set "GET_PIX=1"
 if defined ALL set "OPT_D3=1" & set "OPT_VS=1" & set "OPT_WT=1" & set "OPT_UT=1"
 if defined NOPAUSE goto :plan_done
-echo  Always downloaded: Direct3D-V3 1.1 (three stage models 2.8 GB each, image
-echo  encoder 1.6 GB) and the background remover (0.4 GB). About 10.5 GB.
+echo  Always downloaded: Direct3D-V3 1.1 for workflows 01 and 05 (three stage models
+echo  2.8 GB each, image encoder 1.6 GB) and the background remover (0.4 GB). About 10.5 GB.
 echo.
-choice /c YN /n /m "  INT8 models for the built-in nodes, 512 and 1024 (2.9 GB)? The four workflows do not load them. [Y/N] "
+choice /c YN /n /m "  INT8 models for the built-in nodes, 512 and 1024 (2.9 GB)? No workflow loads them. [Y/N] "
 if not errorlevel 2 set "GET_INT8=1"
-choice /c YN /n /m "  TRELLIS.2 base model with VAE, encoder and MoGe (7.7 GB)? Skip if you have the PixelArtistry pack. [Y/N] "
+choice /c YN /n /m "  TRELLIS.2 model, VAE, encoder, MoGe (7.7 GB; workflows 01, 03, 04, 05)? Skip if you have the pack. [Y/N] "
 if not errorlevel 2 set "GET_T2=1"
-choice /c YN /n /m "  Pixal3D Multi-View base model (5.2 GB, also needs the TRELLIS.2 VAE and encoder)? [Y/N] "
+choice /c YN /n /m "  Pixal3D Multi-View model (5.2 GB; workflows 02, 05; also needs TRELLIS.2 VAE, encoder)? [Y/N] "
 if not errorlevel 2 set "GET_PIX=1"
 echo.
 echo  Optional parts with custom nodes. Close ComfyUI before you say Y to one of them.
@@ -204,16 +208,17 @@ echo  Node folders and models that are already there are kept.
 echo.
 echo  A. Needs 64-bit Python 3.12 on this PC and access to the gated DINOv3 model on
 echo     Hugging Face. Builds a private runtime (7.7 GB), models 5.1 GB + 3.4 GB.
-choice /c YN /n /m "  MostAadTech's Direct3D-V3 1.1 nodes (workflows 03 and 04)? [Y/N] "
+choice /c YN /n /m "  MostAadTech's Direct3D-V3 1.1 nodes (workflows 02, 03 and 04)? [Y/N] "
 if not errorlevel 2 set "OPT_D3=1"
 echo  B. Downloads 17.4 GB once and turns it into a 4.7 GB model. Needs about 23 GB
 echo     of free space while it does that.
 choice /c YN /n /m "  VecShape nodes and model (coarse-mesh switch in workflows 01, 03, 04)? [Y/N] "
 if not errorlevel 2 set "OPT_VS=1"
-choice /c YN /n /m "  WTiVo watertight nodes (workflow 04)? [Y/N] "
+choice /c YN /n /m "  WTiVo watertight nodes (workflows 01 to 04)? [Y/N] "
 if not errorlevel 2 set "OPT_WT=1"
 echo  D. Models about 12.4 GB. FLUX.2 klein is under the FLUX Non-Commercial License.
-choice /c YN /n /m "  UltraTex texture nodes and models (workflow 04)? [Y/N] "
+echo     Workflow 03 loads these nodes too ^(its texture switch is off by default^), so it needs them.
+choice /c YN /n /m "  UltraTex texture nodes and models (workflows 03 and 04)? [Y/N] "
 if not errorlevel 2 set "OPT_UT=1"
 echo.
 :plan_done
@@ -303,7 +308,7 @@ echo         Install the "Windows installer (64-bit)" of Python 3.12 from
 echo           https://www.python.org/downloads/windows/
 echo         keep "py launcher" ticked, then run this file again.
 echo         With the new "Python install manager", run "py install 3.12" instead.
-echo         Or run this file again and say N to part A.
+echo         Or run this file again and say N to part A ^(workflows 02, 03 and 04 then do not run^).
 if not defined DRY goto :fail
 :syspy_done
 
@@ -610,8 +615,8 @@ for %%F in ("%WF_SRC%\PixelArtistry_Direct3D11_0*.json") do call :copy_new "%%~f
 goto :wf_done
 :wf_fetch
 rem Only the .bat was downloaded (for example into Add-Ons): fetch the workflows from the repository.
-echo  [note] No workflows folder next to this file: getting the four workflows from GitHub.
-for %%N in (01_Full_Quality 02_Pixal3D_MultiView 03_Low_VRAM 04_Watertight_Texture) do call :get_workflow "PixelArtistry_Direct3D11_%%N.json"
+echo  [note] No workflows folder next to this file: getting the five workflows from GitHub.
+for %%N in (01_Full_Quality 02_Pixal3D_MultiView 03_Low_VRAM 04_Watertight_Texture 05_Native_Single_or_MultiView) do call :get_workflow "PixelArtistry_Direct3D11_%%N.json"
 if defined WF_MISSING (
     echo  [WARN] Not all workflows could be downloaded. Get them from the "workflows" folder of
     echo         %WF_REPO%
