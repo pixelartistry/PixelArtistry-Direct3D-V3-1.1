@@ -2,7 +2,7 @@
  "id": "4f837853-f20f-5568-b399-405359de4ad0",
  "revision": 0,
  "last_node_id": 500,
- "last_link_id": 1640,
+ "last_link_id": 1649,
  "nodes": [
   {
    "id": 91,
@@ -1614,10 +1614,10 @@
    "title": "PixelArtistry · Start here (Direct3D-V3 1.1 Trellis2)",
    "properties": {},
    "widgets_values": [
-    "## PixelArtistry · Direct3D-V3 1.1 · Full quality (built-in Direct3D-V3 nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Direct3D-V3 and TRELLIS.2 are built-in nodes; the VecShape option and the watertight step use custom node packs (VecShape, WTiVo).\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on TRELLIS.2. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, TRELLIS.2 coarse mesh, Watertight on: 12.2 minutes, about 13.1 GB of VRAM added (card peak 15.1 GB), PC RAM peak 38.7 GB. The final mesh had no open edges and was one piece.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "## PixelArtistry · Direct3D-V3 1.1 · Full quality (built-in Direct3D-V3 nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Direct3D-V3 and TRELLIS.2 are built-in nodes; the VecShape option and the watertight step use custom node packs (VecShape, WTiVo).\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on TRELLIS.2. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n**Max detail option:** in the group **Max detail**, press Ctrl+M to unmute it, then set **Refiner** (yellow group **Choose here**) to true. @MostAadTech's Direct3D-V3 1.1 node (1536, 20 steps) then replaces the three built-in stages. To go back, set **Refiner** to false and mute the group again; if it stays unmuted, the node runs anyway and adds its full time. The file starts muted. His node pack must be installed even then, because ComfyUI checks the whole file before it starts.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, TRELLIS.2 coarse mesh, Watertight on: 12.2 minutes, about 13.1 GB of VRAM added (card peak 15.1 GB), PC RAM peak 38.7 GB. The final mesh had no open edges and was one piece.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
    ],
    "widgets_values_named": {
-    "text": "## PixelArtistry · Direct3D-V3 1.1 · Full quality (built-in Direct3D-V3 nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Direct3D-V3 and TRELLIS.2 are built-in nodes; the VecShape option and the watertight step use custom node packs (VecShape, WTiVo).\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on TRELLIS.2. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, TRELLIS.2 coarse mesh, Watertight on: 12.2 minutes, about 13.1 GB of VRAM added (card peak 15.1 GB), PC RAM peak 38.7 GB. The final mesh had no open edges and was one piece.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
+    "text": "## PixelArtistry · Direct3D-V3 1.1 · Full quality (built-in Direct3D-V3 nodes)\n\n**What it does:** Trellis2 builds a coarse model from your picture. Direct3D-V3 1.1 then sharpens its surface in three stages (512, 1024, 1536).\n\n**Input:** two images in `ComfyUI/input/`. `PA_monster.png` is your color picture, which Trellis2 reads. `PA_monster_clay.png` is a gray clay version of the same picture, which Direct3D-V3 reads (group *Reference image for Direct3D-V3*, under the upload image). No clay version? Load the color picture there too.\n\n**You get:** `output/3d/D3D11_refined`, the refined mesh as one closed skin with 2 million faces. Direct3D-V3 makes geometry only, so there is no texture.\n\n**Watertight:** after Direct3D-V3 the mesh is closed with WTiVo (@MostAadTech's watertight nodes), about 2 minutes more. Turn the switch **Watertight** off in the group **Clean-up** to use the faster Remesh instead.\n\n**Needs:** ComfyUI 0.49.0 or newer. That version added Direct3D-V3 1.1 and its extra views. Direct3D-V3 and TRELLIS.2 are built-in nodes; the VecShape option and the watertight step use custom node packs (VecShape, WTiVo).\n\n**Coarse mesh:** the yellow group **Choose here** switches between TRELLIS.2 and VecShape. Only the coarse model you choose runs; the other one is not loaded. The file starts on TRELLIS.2. ComfyUI checks the whole file before it starts, so the node packs and models of both sides must be in place.\n\n**Max detail option:** in the group **Max detail**, press Ctrl+M to unmute it, then set **Refiner** (yellow group **Choose here**) to true. @MostAadTech's Direct3D-V3 1.1 node (1536, 20 steps) then replaces the three built-in stages. To go back, set **Refiner** to false and mute the group again; if it stays unmuted, the node runs anyway and adds its full time. The file starts muted. His node pack must be installed even then, because ComfyUI checks the whole file before it starts.\n\n**Measured (one run):** RTX 5080 16 GB, 48 GB RAM, dwarf, TRELLIS.2 coarse mesh, Watertight on: 12.2 minutes, about 13.1 GB of VRAM added (card peak 15.1 GB), PC RAM peak 38.7 GB. The final mesh had no open edges and was one piece.\n\n**Steps:** 20 / 15 / 15 in Trellis2 (structure / shape / upsample), 15 in each Direct3D-V3 stage.\n\n### Models\n- [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) → `models/diffusion_models/`\n- [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) → `models/vae/`\n- [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) → `models/clip_vision/`\n- [direct3d_v3_1.1_512_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_512_bf16.safetensors), [1024](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1024_bf16.safetensors) and [1536](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/diffusion_models/direct3d_v3_1.1_1536_bf16.safetensors) → `models/diffusion_models/`\n- [dino_v3_vit_h_bf16.safetensors](https://huggingface.co/Comfy-Org/Direct3D-v3/resolve/main/clip_vision/dino_v3_vit_h_bf16.safetensors) (the image encoder of Direct3D-V3) → `models/clip_vision/`\n- [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) → `models/background_removal/`\n\nBuilt on the native ComfyUI Trellis2 and Direct3D-V3 nodes and the Comfy-Org example workflows.\n"
    },
    "color": "#222",
    "bgcolor": "#000"
@@ -2690,9 +2690,7 @@
      "name": "mesh",
      "type": "MESH",
      "links": [
-      1528,
-      1531,
-      1632
+      1641
      ]
     }
    ],
@@ -2718,7 +2716,7 @@
     {
      "name": "mesh",
      "type": "MESH",
-     "link": 1528
+     "link": 1644
     }
    ],
    "outputs": [
@@ -2920,12 +2918,12 @@
    ],
    "flags": {},
    "order": 22,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "mesh",
      "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
-     "link": 1531
+     "link": 1645
     }
    ],
    "outputs": [],
@@ -3035,7 +3033,8 @@
      "type": "IMAGE",
      "links": [
       1503,
-      1505
+      1505,
+      1648
      ]
     },
     {
@@ -3092,7 +3091,8 @@
      "name": "mask",
      "type": "MASK",
      "links": [
-      1506
+      1506,
+      1649
      ]
     }
    ],
@@ -3176,12 +3176,12 @@
    "title": "7 · Your model",
    "properties": {},
    "widgets_values": [
-    "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second **Save GLB** writes `output/3d/D3D11_raw`, the raw mesh with every face."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second Save GLB is switched off. Switch it on (Ctrl + B) to also keep the raw mesh with every face."
+    "text": "**WTiVo - Mesh Watertight** closes every hole of the Direct3D-V3 mesh (about 2 minutes more, 24 million faces before the next step). **Decimate Mesh** then brings it down to 2 million faces.\n\nWTiVo closes the mesh, then Decimate cuts it to 2 million faces, and that can open a few edges again. Call the result practically closed, not guaranteed watertight.\n\nSwitch **Watertight** off for the faster **Remesh Mesh**, which leaves a few open edges.\n\n**Save GLB** writes `output/3d/D3D11_refined`.\n\nThe second **Save GLB** writes `output/3d/D3D11_raw`, the raw mesh with every face."
    }
   },
   {
@@ -3516,7 +3516,8 @@
      "type": "MESH",
      "links": [
       1610,
-      1611
+      1611,
+      1647
      ]
     }
    ],
@@ -3577,7 +3578,7 @@
      "localized_name": "mesh",
      "name": "mesh",
      "type": "MESH",
-     "link": 1632
+     "link": 1646
     },
     {
      "localized_name": "input_res",
@@ -3872,6 +3873,219 @@
    },
    "widgets_values": [
     true
+   ]
+  },
+  {
+   "id": 488,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    540,
+    1410
+   ],
+   "size": [
+    500,
+    80
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BOOLEAN",
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      1643
+     ]
+    }
+   ],
+   "title": "Refiner: true = MostAadTech max detail, false = built-in",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.0",
+    "Node name for S&R": "PrimitiveBoolean",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.7",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "widgets_values": [
+    false
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 489,
+   "type": "ComfySwitchNode",
+   "pos": [
+    540,
+    1540
+   ],
+   "size": [
+    500,
+    110
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "on_false",
+     "name": "on_false",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1641
+    },
+    {
+     "localized_name": "on_true",
+     "name": "on_true",
+     "shape": 7,
+     "type": "MESH",
+     "link": 1642
+    },
+    {
+     "localized_name": "switch",
+     "name": "switch",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 1643
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "MESH",
+     "links": [
+      1644,
+      1645,
+      1646
+     ]
+    }
+   ],
+   "title": "Refined mesh for clean-up and saving",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.4",
+    "Node name for S&R": "ComfySwitchNode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.7"
+    }
+   },
+   "widgets_values": [
+    false
+   ]
+  },
+  {
+   "id": 490,
+   "type": "Direct3DV3_11_Refine",
+   "pos": [
+    1640,
+    1860
+   ],
+   "size": [
+    460,
+    640
+   ],
+   "flags": {},
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "link": 1647
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1648
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "shape": 7,
+     "link": 1649
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "links": [
+      1642
+     ]
+    },
+    {
+     "name": "file_path",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Direct3DV3_11_Refine"
+   },
+   "widgets_values": [
+    1536,
+    "512",
+    20,
+    4.0,
+    2026,
+    "fixed",
+    "auto",
+    "fast",
+    0,
+    true,
+    false,
+    false,
+    "glb",
+    "Direct3D-V3-1.1",
+    0,
+    0,
+    "fdg",
+    5.5,
+    0.0,
+    "off"
+   ],
+   "title": "Direct3D-V3 1.1 max detail (MostAadTech, 20 steps)"
+  },
+  {
+   "id": 491,
+   "type": "MarkdownNote",
+   "pos": [
+    1640,
+    1600
+   ],
+   "size": [
+    680,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "color": "#432",
+   "bgcolor": "#653",
+   "widgets_values": [
+    "**Max detail**\n\n1) Select this group and press Ctrl+M to unmute it.\n2) Set **Refiner** to true.\n\nTo go back, set **Refiner** to false and mute the group again (Ctrl+M). If the group stays unmuted, MostAadTech's node runs anyway and adds its full time. The file starts muted.\n\nThe raw mesh (every face, about 16 million faces) is saved by **Save GLB (raw mesh, every face)**. For the sharpest result, switch **Watertight** off too.\n\nIt needs MostAadTech's 1.1 node pack, the same one the Low VRAM and Watertight Texture files use. It shrinks a very large mesh to fit instead of running out of memory."
    ]
   }
  ],
@@ -4469,26 +4683,10 @@
    "LATENT"
   ],
   [
-   1528,
-   419,
-   0,
-   420,
-   0,
-   "MESH"
-  ],
-  [
    1530,
    421,
    0,
    422,
-   0,
-   "MESH"
-  ],
-  [
-   1531,
-   419,
-   0,
-   431,
    0,
    "MESH"
   ],
@@ -4573,14 +4771,6 @@
    "MESH"
   ],
   [
-   1632,
-   419,
-   0,
-   486,
-   0,
-   "MESH"
-  ],
-  [
    1633,
    420,
    0,
@@ -4643,6 +4833,78 @@
    463,
    0,
    "IMAGE"
+  ],
+  [
+   1641,
+   419,
+   0,
+   489,
+   0,
+   "MESH"
+  ],
+  [
+   1642,
+   490,
+   0,
+   489,
+   1,
+   "MESH"
+  ],
+  [
+   1643,
+   488,
+   0,
+   489,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   1644,
+   489,
+   0,
+   420,
+   0,
+   "MESH"
+  ],
+  [
+   1645,
+   489,
+   0,
+   431,
+   0,
+   "MESH"
+  ],
+  [
+   1646,
+   489,
+   0,
+   486,
+   0,
+   "MESH"
+  ],
+  [
+   1647,
+   484,
+   0,
+   490,
+   0,
+   "MESH"
+  ],
+  [
+   1648,
+   450,
+   0,
+   490,
+   1,
+   "IMAGE"
+  ],
+  [
+   1649,
+   451,
+   0,
+   490,
+   2,
+   "MASK"
   ]
  ],
  "groups": [
@@ -4858,9 +5120,22 @@
     520,
     840,
     540,
-    560
+    840
    ],
    "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 28,
+   "title": "Max detail: MostAadTech refiner (option)",
+   "bounding": [
+    1620,
+    1480,
+    720,
+    1060
+   ],
+   "color": "#8A8",
    "font_size": 24,
    "flags": {}
   }
