@@ -4,12 +4,13 @@
 
 **Direct3D-V3 1.1** refines a coarse 3D model against your picture, up to a 1536 grid. It is built into ComfyUI since version 0.49.0, it reads up to four views, and with MostAadTech's new node it runs with far less VRAM.
 
-This page holds the five workflows from my video and one installer. Every number was measured on one PC: **RTX 5080 16 GB, 48 GB RAM, Windows 11, ComfyUI 0.49.0**, one seed per comparison. The workflow table shows one final run of each file as it ships, on 16 December 2026. Other figures come from earlier setups, and I name the setup next to each. Each file was run once, on one character. What was not tested is listed at the end; please read it.
+This page holds the six workflows from my video and one installer. Every number was measured on one PC: **RTX 5080 16 GB, 48 GB RAM, Windows 11, ComfyUI 0.49.0**, one seed per comparison. The workflow table shows one final run of each file as it ships, on 16 December 2026. Other figures come from earlier setups, and I name the setup next to each. Each file was run once, on one character. What was not tested is listed at the end; please read it.
 
 ## Which workflow?
 
 | Workflow | What it does | One final run of the file as it ships (RTX 5080 16 GB, 48 GB RAM) |
 |---|---|---|
+| **00 Grey Clay Image** (helper) | Turns your picture into the grey clay picture that Direct3D-V3 reads, with Qwen Image 2.1. Core nodes only. Run it first; see [Two pictures](#two-pictures). | 225 s on 17 December, same nodes and settings as the file on my 1.0 page. VRAM was not measured for this run. |
 | **01 Full Quality** | ComfyUI's built-in Direct3D-V3 1.1 nodes, three stages (512, 1024, 1536). Coarse mesh from TRELLIS.2 (default) or VecShape, by one switch. Then WTiVo closes the mesh (on by default; one switch goes to Remesh). Also saves the raw mesh (every face) as a second GLB, and has an optional **Max detail** group with MostAadTech's node; see [Maximum detail](#maximum-detail-the-raw-mesh). | Dwarf, TRELLIS.2 coarse mesh, WTiVo on: **12.2 minutes**, about **13.1 GB VRAM added** (card peak 15.1 GB), RAM peak 38.7 GB. Mesh closed, 1 piece. |
 | **02 Pixal3D MultiView** | One sheet with front, left, back and right, in that order. Pixal3D builds the base from four views (base at 1536), then MostAadTech's multiview node refines to 1536 against the same four views (8 GB mode, 160,000 tokens, fit on, 8 steps per stage). Then WTiVo (on by default) or Remesh. His node also has top and bottom inputs; they are not used here. | Orc sheet, WTiVo on: **13.5 minutes**, about **12.0 GB VRAM added** (card peak 14.6 GB), **RAM peak 51.3 GB**. Mesh: 15 open edges, 29 pieces. **RAM warning: above 48 GB, Windows swapped to disk. Close other programs; 64 GB is safer.** |
 | **03 Low VRAM** | MostAadTech's node, 6 GB mode, 1536. Coarse mesh from VecShape (default) or TRELLIS.2, by one switch. Watertight (WTiVo) is **off by default** to save VRAM; Remesh cleans the mesh instead. Turn the switch **Watertight** on for one closed piece if you have about 8 GB free. Optional UltraTex texture, off by default. Also saves the raw mesh as a second, large GLB. **Start here on a small card.** | Dwarf, VecShape, 6 GB mode, texture off. As shipped (Watertight off): **4.4 minutes**, about **5.3 GB VRAM added** (card peak 7.0 GB), RAM peak 33.4 GB. Mesh: 0 open edges, 19 pieces (one main piece with 99.98 % of the faces, 18 tiny ones). With Watertight on: **6.4 minutes**, about **8.1 GB added** (card peak 10.9 GB), RAM peak 43.6 GB, 0 open edges, 1 piece. |
@@ -18,7 +19,7 @@ This page holds the five workflows from my video and one installer. Every number
 
 **Practically closed, not guaranteed watertight.** WTiVo closes the mesh, then the cut down to 2 million faces can open a few edges again: 7 open edges in 04 and 15 in 02 here. 01 ended with none, and so did 03 with Watertight on. Open edges are not the whole story either: 02 and 05 (orc) also leave many small loose pieces.
 
-Workflows 01, 03 and 04, and 05 with a single picture, take **two pictures**: your color picture, and a grey clay version of it that Direct3D-V3 reads. No clay version? Load the color picture in both places. A workflow that makes the clay picture is on the [Direct3D-V3 1.0 page](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3) (`PixelArtistry_Direct3D_07_Clay_Image`). Workflows 02 and 05 (four views) take one sheet instead: front, left, back and right in a row, as in the sample `PA_orc_sheet.png`.
+<a id="two-pictures"></a>Workflows 01, 03 and 04, and 05 with a single picture, take **two pictures**: your color picture, and a grey clay version of it that Direct3D-V3 reads. No clay version? Load the color picture in both places. Workflow **00 Grey Clay Image** in this repository makes the clay picture: upload your color picture, run it, then load the saved clay image (in `output\clay`) into the second Load Image, *Reference for Direct3D-V3 (clay or normal map)*. It needs the three Qwen Image 2.1 files listed under [Install](#install-windows). Workflows 02 and 05 (four views) take one sheet instead: front, left, back and right in a row, as in the sample `PA_orc_sheet.png`.
 
 ## What 1.1 changes
 
@@ -133,6 +134,7 @@ The installer asks about each part, so you only get what your workflow needs:
 
 - It saves the package list of ComfyUI's Python before and after, installs only packages that are missing and never changes the version of one you already have.
 - Files and node folders that are already there are kept. Safe to run twice.
+- It does **not** download the models of workflow 00. Get the three Qwen Image 2.1 files from [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) (about 7 GB for the first, 9 GB for the second) into ComfyUI's model folders: `diffusion_models\qwen_image_2.1_int8_convrot.safetensors`, `text_encoders\qwen3vl_8b_int8_convrot.safetensors`, `vae\qwen_image_2.1_vae_bf16.safetensors`. If one is missing, ComfyUI lists it when you load the workflow.
 - It copies the workflows into `ComfyUI\user\default\workflows\PixelArtistry_Direct3D11` and the sample pictures into `ComfyUI\input`.
 - `Install-Direct3D-V3-1.1.bat DryRun` downloads nothing and only shows the plan.
 - Models in another folder (`extra_model_paths.yaml`)? Run `set "D3D_MODELS=D:\your\models"` first, in the same console. Files already in either models folder are kept.
@@ -149,7 +151,7 @@ The installer asks about each part, so you only get what your workflow needs:
 Tested on the PC named above:
 
 - All numbers and images on this page, each with the setup named next to it. The five files were each run once in their final form.
-- All five workflow files load in ComfyUI 0.49.0 without missing nodes.
+- All five workflow files load in ComfyUI 0.49.0 without missing nodes. Workflow 00 was not loaded from this repository: it is the file from my 1.0 page (run on 17 December, 225 s) with a new note.
 - The installer's dry run.
 
 Not tested:
@@ -174,6 +176,7 @@ Not tested:
 - **UltraTex Modular nodes** (Mstafa-awad): GPL-3.0. **ComfyUI-GGUF** (city96): Apache-2.0. **WTiVo** (Mstafa-awad): GPL-3.0-or-later.
 - **FLUX.2 klein base 9B** (Black Forest Labs; GGUF file by unsloth), used by UltraTex: **FLUX Non-Commercial License**. Read the licence yourself before you use the model or its results for paid work.
 - **Qwen3-8B** (GGUF file by unsloth): Apache-2.0.
+- **Qwen Image 2.1**, its **Qwen3-VL 8B** text encoder and its VAE, used by workflow 00 (Qwen, repacked by Comfy-Org): the Comfy-Org repository is tagged **Qwen Research License**. That licence allows research or evaluation only; commercial use needs a separate licence from Qwen. Read it yourself before you use the model or its results for paid work. The original Qwen3-VL-8B model is Apache-2.0, but the repacked INT8 file sits in the Qwen Image 2.1 repository under the Qwen Research License.
 
 No model weights are in this repository. Every file is downloaded from its original publisher.
 

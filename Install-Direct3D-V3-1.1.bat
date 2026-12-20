@@ -14,7 +14,7 @@ rem    1. checks that your ComfyUI is 0.49.0 or newer,
 rem    2. downloads the model files for the built-in nodes from Comfy-Org on
 rem       Hugging Face (not gated, no account needed) into ComfyUI\models,
 rem    3. installs the optional parts you say Y to (see below),
-rem    4. copies the five PixelArtistry workflows and the sample images.
+rem    4. copies the six PixelArtistry workflows and the sample images.
 rem
 rem  Optional parts, each asked separately and each only if it is not there yet:
 rem    A. MostAadTech's Direct3D-V3 1.1 nodes (workflows 02, 03 and 04)
@@ -45,6 +45,11 @@ rem  TRELLIS.2 (MIT) and Pixal3D as base models, BiRefNet, MoGe.
 rem  Which workflow uses which of these: the Direct3D-V3 1.1 files of the built-in
 rem  nodes 01 and 05, the TRELLIS.2 model 01, 03, 04 and 05, the Pixal3D model
 rem  02 and 05. Workflow 05 uses built-in nodes only (no optional part).
+rem
+rem  Workflow 00 (Grey Clay Image) uses Qwen Image 2.1 files (Qwen Research License;
+rem  qwen_image_2.1_int8_convrot, qwen3vl_8b_int8_convrot, qwen_image_2.1_vae_bf16 from
+rem  Comfy-Org/Qwen-Image-2.1). This script does not download them: if one is missing,
+rem  ComfyUI lists it when you load the workflow.
 rem
 rem  Safety rules for the optional parts: part A runs in its own runtime and
 rem  adds nothing to ComfyUI's Python except "trimesh" if it is missing. For
@@ -615,8 +620,8 @@ for %%F in ("%WF_SRC%\PixelArtistry_Direct3D11_0*.json") do call :copy_new "%%~f
 goto :wf_done
 :wf_fetch
 rem Only the .bat was downloaded (for example into Add-Ons): fetch the workflows from the repository.
-echo  [note] No workflows folder next to this file: getting the five workflows from GitHub.
-for %%N in (01_Full_Quality 02_Pixal3D_MultiView 03_Low_VRAM 04_Watertight_Texture 05_Native_Single_or_MultiView) do call :get_workflow "PixelArtistry_Direct3D11_%%N.json"
+echo  [note] No workflows folder next to this file: getting the six workflows from GitHub.
+for %%N in (00_Grey_Clay_Image 01_Full_Quality 02_Pixal3D_MultiView 03_Low_VRAM 04_Watertight_Texture 05_Native_Single_or_MultiView) do call :get_workflow "PixelArtistry_Direct3D11_%%N.json"
 if defined WF_MISSING (
     echo  [WARN] Not all workflows could be downloaded. Get them from the "workflows" folder of
     echo         %WF_REPO%
@@ -640,6 +645,8 @@ if defined DRY (
     echo  Dry run finished: nothing was downloaded, installed or copied.
 ) else (
     echo  Done. Start ComfyUI and open Workflows, PixelArtistry_Direct3D11.
+    echo  Workflow 00 ^(Grey Clay Image^) needs the Qwen Image 2.1 files, which this script does not download.
+    echo  If ComfyUI lists missing models when you load it, get them from huggingface.co/Comfy-Org/Qwen-Image-2.1
 )
 echo.
 echo  HOW TO UNDO
