@@ -21,6 +21,39 @@ This page holds the six workflows from my video and one installer. Every number 
 
 <a id="two-pictures"></a>Workflows 01, 03 and 04, and 05 with a single picture, take **two pictures**: your color picture, and a grey clay version of it that Direct3D-V3 reads. No clay version? Load the color picture in both places. Workflow **00 Grey Clay Image** in this repository makes the clay picture: upload your color picture, run it, then load the saved clay image (in `output\clay`) into the second Load Image, *Reference for Direct3D-V3 (clay or normal map)*. It needs the three Qwen Image 2.1 files listed under [Install](#install-windows). Workflows 02 and 05 (four views) take one sheet instead: front, left, back and right in a row, as in the sample `PA_orc_sheet.png`.
 
+## Install (Windows)
+
+1. [ComfyUI-Easy-Install](https://github.com/Tavris1/ComfyUI-Easy-Install) or another portable ComfyUI, **updated to 0.49.0 or newer**.
+2. For workflows 02, 03 and 04: **64-bit Python 3.12** on the PC ([python.org](https://www.python.org/downloads/windows/), keep "py launcher" ticked). MostAadTech's node builds its own Python environment with it, so ComfyUI's packages stay untouched.
+3. On this page: **Code > Download ZIP**. Unzip it into `ComfyUI-Easy-Install\Add-Ons\`.
+4. Close ComfyUI and double-click `Install-Direct3D-V3-1.1.bat`.
+
+The installer asks about each part, so you only get what your workflow needs:
+
+| Part | Needed by |
+|---|---|
+| Direct3D-V3 1.1 model files for the built-in nodes (Comfy-Org, no account needed) | 01, 05 |
+| TRELLIS.2 model | 01, 03, 04, 05 |
+| Pixal3D multiview model | 02, 05 |
+| MostAadTech's Direct3D-V3 1.1 nodes and their models, and 64-bit Python 3.12 | 02, 03, 04 |
+| VecShape nodes and model | 01, 03, 04 |
+| WTiVo watertight nodes | 01, 02, 03, 04 |
+| UltraTex nodes, ComfyUI-GGUF and the texture models | 04, and 03 for its texture switch |
+
+- It saves the package list of ComfyUI's Python before and after, installs only packages that are missing and never changes the version of one you already have.
+- Files and node folders that are already there are kept. Safe to run twice.
+- It does **not** download the models of workflow 00. Get the three Qwen Image 2.1 files from [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) (about 7 GB for the first, 9 GB for the second) into ComfyUI's model folders: `diffusion_models\qwen_image_2.1_int8_convrot.safetensors`, `text_encoders\qwen3vl_8b_int8_convrot.safetensors`, `vae\qwen_image_2.1_vae_bf16.safetensors`. If one is missing, ComfyUI lists it when you load the workflow.
+- It copies the workflows into `ComfyUI\user\default\workflows\PixelArtistry_Direct3D11` and the sample pictures into `ComfyUI\input`.
+- `Install-Direct3D-V3-1.1.bat DryRun` downloads nothing and only shows the plan.
+- Models in another folder (`extra_model_paths.yaml`)? Run `set "D3D_MODELS=D:\your\models"` first, in the same console. Files already in either models folder are kept.
+
+**Install every part a file contains.** ComfyUI checks the whole file before it starts, also the side a switch does not use. This comes from reading ComfyUI's code (`execution.py`), not from a test of mine. So:
+
+- A missing node pack stops the whole run, also when the switch leaves it out. Workflow 01 needs the VecShape pack even on TRELLIS.2, and workflow 03 needs the UltraTex and ComfyUI-GGUF packs even with *Texture* off.
+- The model files of both sides of the coarse-mesh switch (and of *Views* in 05) must be in place.
+- In workflow 03 with *Texture* off and only the texture model files missing, ComfyUI reports errors for the texture outputs and still runs the rest.
+- Workflow 05 needs no custom node pack, but all three sample pictures (`PA_monster.png`, `PA_monster_clay.png`, `PA_orc_sheet.png`) must be in `ComfyUI\input`, for both of its branches.
+
 ## What 1.1 changes
 
 Same built-in nodes, same coarse mesh, same picture, same seed, 15 steps per stage. Only the model files differ.
@@ -112,39 +145,6 @@ Direct3D-V3 adds detail to the shape it gets; it does not fix the shape. On a re
 - **UltraTex** paints 10 views from your color picture and bakes a 2048 color map. Workflow 04 always does it; workflow 03 only with its *Texture* switch on (off by default). In the final run on the dwarf it left a small white, unpainted patch on the neck behind the ear, and the eyes are slightly blurry up close.
 
 ![Dwarf textured with UltraTex](docs/images/dwarf_ultratex.jpg)
-
-## Install (Windows)
-
-1. [ComfyUI-Easy-Install](https://github.com/Tavris1/ComfyUI-Easy-Install) or another portable ComfyUI, **updated to 0.49.0 or newer**.
-2. For workflows 02, 03 and 04: **64-bit Python 3.12** on the PC ([python.org](https://www.python.org/downloads/windows/), keep "py launcher" ticked). MostAadTech's node builds its own Python environment with it, so ComfyUI's packages stay untouched.
-3. On this page: **Code > Download ZIP**. Unzip it into `ComfyUI-Easy-Install\Add-Ons\`.
-4. Close ComfyUI and double-click `Install-Direct3D-V3-1.1.bat`.
-
-The installer asks about each part, so you only get what your workflow needs:
-
-| Part | Needed by |
-|---|---|
-| Direct3D-V3 1.1 model files for the built-in nodes (Comfy-Org, no account needed) | 01, 05 |
-| TRELLIS.2 model | 01, 03, 04, 05 |
-| Pixal3D multiview model | 02, 05 |
-| MostAadTech's Direct3D-V3 1.1 nodes and their models, and 64-bit Python 3.12 | 02, 03, 04 |
-| VecShape nodes and model | 01, 03, 04 |
-| WTiVo watertight nodes | 01, 02, 03, 04 |
-| UltraTex nodes, ComfyUI-GGUF and the texture models | 04, and 03 for its texture switch |
-
-- It saves the package list of ComfyUI's Python before and after, installs only packages that are missing and never changes the version of one you already have.
-- Files and node folders that are already there are kept. Safe to run twice.
-- It does **not** download the models of workflow 00. Get the three Qwen Image 2.1 files from [Comfy-Org/Qwen-Image-2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1) (about 7 GB for the first, 9 GB for the second) into ComfyUI's model folders: `diffusion_models\qwen_image_2.1_int8_convrot.safetensors`, `text_encoders\qwen3vl_8b_int8_convrot.safetensors`, `vae\qwen_image_2.1_vae_bf16.safetensors`. If one is missing, ComfyUI lists it when you load the workflow.
-- It copies the workflows into `ComfyUI\user\default\workflows\PixelArtistry_Direct3D11` and the sample pictures into `ComfyUI\input`.
-- `Install-Direct3D-V3-1.1.bat DryRun` downloads nothing and only shows the plan.
-- Models in another folder (`extra_model_paths.yaml`)? Run `set "D3D_MODELS=D:\your\models"` first, in the same console. Files already in either models folder are kept.
-
-**Install every part a file contains.** ComfyUI checks the whole file before it starts, also the side a switch does not use. This comes from reading ComfyUI's code (`execution.py`), not from a test of mine. So:
-
-- A missing node pack stops the whole run, also when the switch leaves it out. Workflow 01 needs the VecShape pack even on TRELLIS.2, and workflow 03 needs the UltraTex and ComfyUI-GGUF packs even with *Texture* off.
-- The model files of both sides of the coarse-mesh switch (and of *Views* in 05) must be in place.
-- In workflow 03 with *Texture* off and only the texture model files missing, ComfyUI reports errors for the texture outputs and still runs the rest.
-- Workflow 05 needs no custom node pack, but all three sample pictures (`PA_monster.png`, `PA_monster_clay.png`, `PA_orc_sheet.png`) must be in `ComfyUI\input`, for both of its branches.
 
 ## What was tested, and what was not
 
