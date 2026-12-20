@@ -2799,7 +2799,7 @@
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values": [
-    "**VecShape** follows the picture more closely, gives one closed surface and needs less VRAM. **TRELLIS.2** is the alternative. The file starts on VecShape.\n\nWith TRELLIS.2 chosen, VecShape does not run. ComfyUI still checks the whole file first, so the node packs and models of both sides must be in place.\n\n**Texture:** off by default, so the run stays light. Turn it on and UltraTex paints the model (about 3 minutes and more VRAM and RAM). The UltraTex nodes and ComfyUI-GGUF must be installed even with **Texture** off. The texture models are only needed with it on."
+    "**VecShape** follows the picture more closely, gives one closed surface and needs less VRAM. **TRELLIS.2** is the alternative. The file starts on VecShape.\n\nWith TRELLIS.2 chosen, VecShape does not run. ComfyUI still checks the whole file first, so the node packs and models of both sides must be in place.\n\n**Texture:** off by default, so the run stays light. Turn it on and UltraTex paints the model. In my test (monster sample, texture on) the whole run took 594 s and added 8.3 GB on my 16 GB card. The UltraTex nodes and ComfyUI-GGUF must be installed even with **Texture** off. The texture models are only needed with it on."
    ]
   },
   {
@@ -3697,7 +3697,9 @@
     "guided",
     0.55,
     16,
-    true
+    true,
+    0.0,
+    4
    ],
    "widgets_values_named": {
     "lora_name": "ultratex_flux2.safetensors",
@@ -3715,7 +3717,9 @@
     "extra_angle_mode": "guided",
     "extra_denoise": 0.55,
     "extra_steps": 16,
-    "tiled_decode": true
+    "tiled_decode": true,
+    "refine_denoise": 0.0,
+    "refine_steps": 4
    },
    "title": "Generate texture views"
   },
@@ -3924,7 +3928,7 @@
     "filename_prefix": "3d/D3D11_LowVRAM_textured",
     "image": ""
    },
-   "title": "Save textured model"
+   "title": "Save model (textured only with Texture = true)"
   },
   {
    "id": 557,
@@ -4129,12 +4133,12 @@
    "title": "9 · Texture",
    "properties": {},
    "widgets_values": [
-    "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run and the preview shows the plain model."
+    "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run: **Save model** then writes the plain model without a texture, and the preview shows it."
    ],
    "color": "#432",
    "bgcolor": "#653",
    "widgets_values_named": {
-    "text": "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run and the preview shows the plain model."
+    "text": "**UltraTex** (@MostAadTech's UTX nodes) paints 10 views of the model from your color picture and bakes them into one 2048 color map.\n\nSwitch it on in the yellow group **Choose here**. With the switch off this part does not run: **Save model** then writes the plain model without a texture, and the preview shows it."
    }
   },
   {

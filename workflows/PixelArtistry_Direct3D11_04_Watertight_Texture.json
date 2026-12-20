@@ -4010,7 +4010,9 @@
     "guided",
     0.55,
     16,
-    true
+    true,
+    0.0,
+    4
    ],
    "widgets_values_named": {
     "lora_name": "ultratex_flux2.safetensors",
@@ -4028,7 +4030,9 @@
     "extra_angle_mode": "guided",
     "extra_denoise": 0.55,
     "extra_steps": 16,
-    "tiled_decode": true
+    "tiled_decode": true,
+    "refine_denoise": 0.0,
+    "refine_steps": 4
    },
    "title": "Generate texture views"
   },
